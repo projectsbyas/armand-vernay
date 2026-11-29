@@ -301,8 +301,11 @@ p { margin: 0; }
 .card-meta { margin-top: 0.35rem; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2); }
 .card-detail { margin-top: 0.15rem; font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--muted); }
 @media (min-width: 960px) {
-  .work, .arts { display: grid; grid-template-columns: minmax(14rem, 24rem) minmax(0, 44rem); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; }
-  .card-list { margin-top: 0; gap: 2.6rem; }
+  /* Arts & culture (one item): heading left, card right. */
+  .arts { display: grid; grid-template-columns: minmax(14rem, 24rem) minmax(0, 44rem); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+  .arts .card-list { margin-top: 0; }
+  /* Television & radio (five items): heading and lede above, one column of cards under it, left-aligned. */
+  .work .card-list { max-width: 46rem; gap: 2.4rem; }
 }
 
 /* ---------- profile ---------- */
