@@ -363,6 +363,7 @@ p { margin: 0; }
 }
 .contact-email:hover { background-size: 100% 1px; }
 .contact-agency { margin-top: 1rem; line-height: 1.35; font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
+.contact-agency-name { margin-top: 0.4rem; font-family: var(--serif); font-size: 1.1rem; letter-spacing: 0.02em; color: var(--ink-2); }
 .fine { margin-top: 1.4rem; font-size: 0.8rem; color: var(--muted); }
 .notice { margin: 3rem auto 0; max-width: 30rem; font-size: 0.62rem; line-height: 1.6; letter-spacing: 0.04em; color: var(--muted); opacity: 0.85; }
 

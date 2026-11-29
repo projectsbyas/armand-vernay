@@ -304,6 +304,7 @@
       el("h2", { id: "contact-title", class: "visually-hidden", text: c.title }),
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? el("a", { class: "contact-email", href: href, text: email }) : null,
       c.agency ? el("p", { class: "contact-agency", text: c.agency }) : null,
+      c.agencyName ? el("p", { class: "contact-agency-name", text: c.agencyName }) : null,
       c.note ? el("p", { class: "fine", text: c.note }) : null,
       c.notice ? el("p", { class: "notice", text: c.notice }) : null,
     ]));
@@ -312,7 +313,8 @@
   function renderFooter() {
     var h = data.hero || {};
     var f = document.getElementById("footer");
-    f.append(el("p", { text: "© " + new Date().getFullYear() + " " + h.firstName + " " + h.lastName }));
+    var agency = (data.contact || {}).agencyName;
+    f.append(el("p", { text: "© " + new Date().getFullYear() + " " + h.firstName + " " + h.lastName + (agency ? " · " + agency : "") }));
     if (h.legalName) f.append(el("p", { text: window.t("legalName") + " " + h.legalName }));
     f.append(el("a", { href: "#top", text: window.t("top") }));
   }

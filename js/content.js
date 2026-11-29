@@ -310,6 +310,7 @@ var EN = {
     email: "booking@armandvergnet.com",
     subject: "Inquiry — Armand Vergnet",
     agency: "Please contact my manager for any inquiries.",
+    agencyName: "Jean Laurent Talent Management", /* the talent agency managing him; same proper name in FR (inherited) */
     notice: "",
     socials: [],
   },
