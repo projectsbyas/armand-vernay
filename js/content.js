@@ -307,7 +307,7 @@ var EN = {
   contact: {
     kicker: "Contact",
     title: "Representation",
-    email: "Anthony@armandvergnet.com",
+    email: "booking@armandvergnet.com",
     subject: "Inquiry — Armand Vergnet",
     agency: "Please contact my manager for any inquiries.",
     notice: "",
