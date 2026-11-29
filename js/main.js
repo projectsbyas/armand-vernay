@@ -193,7 +193,7 @@
       }));
     }
     copy.append(actions);
-    copy.append(el("a", { className: "scroll-hint", text: "Headshots", attrs: { href: "#headshots" } }));
+    copy.append(el("a", { className: "scroll-hint", text: "Stills", attrs: { href: "#headshots" } }));
 
     var src = safeSrc(hero.portrait);
     var portrait = el("figure", { className: "hero-portrait" });
@@ -277,7 +277,13 @@
     wrap.append(sectionHead(2, (reel && reel.title) || "Demo reel", reel && reel.lede, "reel-title"));
     var frame = el("div", { className: "reel-frame" });
     var embed = reelEmbed(reel || {});
-    if (embed) {
+    var videoSrc = safeSrc(reel && reel.src);
+    if (videoSrc) {
+      frame.classList.add("has-video");
+      frame.append(videoNode(videoSrc, safeSrc(reel.poster), (reel && reel.caption) || "Demo reel", true));
+      wrap.append(frame);
+      if (reel.caption) wrap.append(el("p", { className: "reel-caption", text: reel.caption }));
+    } else if (embed) {
       frame.append(el("iframe", {
         attrs: {
           src: embed.src,
@@ -310,24 +316,124 @@
     section.append(wrap);
   }
 
+  function videoNode(src, poster, label, eager) {
+    var video = el("video", {
+      attrs: {
+        controls: true,
+        playsinline: true,
+        preload: eager ? "metadata" : "none",
+        poster: poster || null,
+        "aria-label": label,
+        width: "1280",
+        height: "720",
+      },
+    });
+    if (eager) {
+      video.src = src;
+    } else {
+      video.dataset.src = src;
+    }
+    video.addEventListener("play", function () {
+      document.querySelectorAll("video").forEach(function (other) {
+        if (other !== video && !other.paused && !other.muted) other.pause();
+      });
+    });
+    return video;
+  }
+
+  function lazyVideos() {
+    var pending = Array.prototype.slice.call(document.querySelectorAll("video[data-src]"));
+    if (!pending.length) return;
+    function load(video) {
+      if (!video.dataset.src) return;
+      video.src = video.dataset.src;
+      video.preload = "metadata";
+      video.removeAttribute("data-src");
+    }
+    if (!("IntersectionObserver" in window)) {
+      pending.forEach(load);
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        load(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "300px 0px" });
+    pending.forEach(function (video) {
+      observer.observe(video);
+      video.addEventListener("play", function () { load(video); }, { once: true });
+    });
+  }
+
+  function renderClips(block) {
+    var section = document.getElementById("clips");
+    if (!section) return;
+    var items = (block && block.items) || [];
+    if (!items.length) {
+      section.hidden = true;
+      return;
+    }
+    var wrap = el("div", { className: "wrap" });
+    wrap.append(sectionHead(3, block.title || "On screen", block.lede, "clips-title"));
+    var grid = el("div", { className: "clips-grid" });
+    items.forEach(function (item) {
+      var src = safeSrc(item.src);
+      if (!src) return;
+      var card = el("article", { className: "clip-card" });
+      var frame = el("div", { className: "clip-frame" });
+      if (item.audio) {
+        frame.classList.add("is-audio");
+        var inner = el("div", { className: "clip-audio" });
+        inner.append(el("p", { className: "clip-audio-kicker", text: item.audioLabel || "Radio" }));
+        inner.append(el("p", { className: "clip-audio-title", text: item.title || "" }));
+        inner.append(el("audio", { attrs: { controls: true, preload: "none", src: src, "aria-label": item.title || "Audio clip" } }));
+        frame.append(inner);
+      } else {
+        frame.append(videoNode(src, safeSrc(item.poster), item.title || "Clip", false));
+      }
+      card.append(frame);
+      var body = el("div", { className: "clip-body" });
+      body.append(el("h3", { className: "clip-title", text: item.title || "" }));
+      var meta = [item.year, item.network, item.role].filter(function (v) { return v; }).join(" · ");
+      if (meta) body.append(el("p", { className: "clip-meta", text: meta }));
+      if (item.note) body.append(el("p", { className: "clip-note", text: item.note }));
+      card.append(body);
+      grid.append(card);
+    });
+    wrap.append(grid);
+    section.append(wrap);
+  }
+
   function renderAbout(data) {
     var about = data.about || {};
     var hero = data.hero || {};
     var section = document.getElementById("about");
     var wrap = el("div", { className: "wrap" });
-    wrap.append(sectionHead(3, about.title || "About", "", "about-title"));
+    wrap.append(sectionHead(4, about.title || "About", "", "about-title"));
     var layout = el("div", { className: "about-layout" });
     var prose = el("div", { className: "prose" });
     (about.paragraphs || []).forEach(function (paragraph) {
       prose.append(el("p", { text: paragraph }));
     });
     layout.append(prose);
+    var side = el("div", { className: "about-side" });
+    var aboutImg = safeSrc(about.image);
+    if (aboutImg) {
+      var fig = el("figure", { className: "about-figure" });
+      var im = el("img", { attrs: { src: aboutImg, alt: about.imageAlt || "", width: "800", height: "1000", loading: "lazy", decoding: "async" } });
+      fig.append(im);
+      if (about.imageCaption) fig.append(el("figcaption", { text: about.imageCaption }));
+      side.append(fig);
+    }
+    layout.append(side);
     if (hero.legalName) {
       var aside = el("aside", { className: "about-aside", attrs: { "aria-label": about.asideLabel || "Legal name" } });
       aside.append(el("p", { className: "kicker", text: about.asideLabel || "Legal name" }));
       aside.append(el("p", { className: "legal-name", text: hero.legalName, attrs: { translate: "no" } }));
       if (about.asideBody) aside.append(el("p", { className: "fine-print", text: about.asideBody }));
-      layout.append(aside);
+      side.append(aside);
     }
     wrap.append(layout);
     section.append(wrap);
@@ -336,7 +442,7 @@
   function renderStats(stats) {
     var section = document.getElementById("stats");
     var wrap = el("div", { className: "wrap" });
-    wrap.append(sectionHead(4, (stats && stats.title) || "Stats", stats && stats.lede, "stats-title"));
+    wrap.append(sectionHead(5, (stats && stats.title) || "Stats", stats && stats.lede, "stats-title"));
     var list = el("dl", { className: "stats-list" });
     ((stats && stats.items) || []).forEach(function (item) {
       var value = item.value == null ? "" : String(item.value);
@@ -356,7 +462,7 @@
   function renderResume(resume) {
     var section = document.getElementById("resume");
     var wrap = el("div", { className: "wrap" });
-    wrap.append(sectionHead(5, (resume && resume.title) || "Resume", resume && resume.lede, "resume-title"));
+    wrap.append(sectionHead(6, (resume && resume.title) || "Resume", resume && resume.lede, "resume-title"));
     var groups = (resume && resume.groups) || [];
     var jump = el("ul", { className: "jump-list" });
     groups.forEach(function (group) {
@@ -411,7 +517,7 @@
     contact = contact || {};
     var section = document.getElementById("contact");
     var wrap = el("div", { className: "wrap" });
-    wrap.append(sectionHead(6, contact.title || "Representation", contact.lede, "contact-title"));
+    wrap.append(sectionHead(7, contact.title || "Representation", contact.lede, "contact-title"));
     var grid = el("div", { className: "contact-grid" });
 
     var agency = el("div", { className: "contact-block" });
@@ -624,11 +730,13 @@
     renderHero(data);
     renderHeadshots(data.headshots || {});
     renderReel(data.reel || {});
+    renderClips(data.clips || {});
     renderAbout(data);
     renderStats(data.stats || {});
     renderResume(data.resume || {});
     renderContact(data.contact || {});
     renderFooter(data);
+    lazyVideos();
     setupNav();
     setupScrollSpy();
     setupLightbox();

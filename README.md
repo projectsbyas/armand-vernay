@@ -18,22 +18,23 @@ Save, commit, and push to `main`. Refresh to preview.
 
 ## Swap the headshots
 
-The pictures in `images/` are neutral placeholders, marked **Replace** on the page. They are not photographs of Armand.
+The "Stills" section currently shows frames from Armand's TV appearances (`images/still-*.jpg`, 800×1000). Studio headshots will replace them. The old `images/headshot-0*.svg` files are unused placeholders.
 
-1. Export portraits as `.jpg` or `.webp`, ratio 4:5, at least 1600 pixels tall.
+1. Export portraits as `.jpg` or `.webp`, ratio 4:5, about 1600 pixels tall, under ~300 KB.
 2. Put the file in `images/` (for example `images/headshot-01.jpg`).
 3. In `js/content.js`, point `src` at the new file, write a real `alt` description, and set `placeholder` to `false`.
 
-The opening portrait is `hero.portrait`. Point that at the photograph that should lead the page.
+The opening portrait is `hero.portrait`; the About photo is `about.image`.
 
-## Add a demo reel
+## Reel and clips
 
-In `js/content.js`, set `reel.provider` to `"youtube"` or `"vimeo"` and `reel.id` to the id only.
+Video lives in `media/` as self-hosted MP4 (H.264/AAC, 720p, `+faststart`, each under ~15 MB) with a poster JPG of the same name.
 
-- YouTube: the value after `v=` in `https://www.youtube.com/watch?v=VIDEO_ID`
-- Vimeo: the number in `https://vimeo.com/VIDEO_ID`
+- `reel.src` / `reel.poster` in `js/content.js` is the highlight reel. Clear `src` and set `reel.provider` (`"youtube"`/`"vimeo"`) and `reel.id` to embed a hosted reel instead.
+- `clips.items` is the "On screen" gallery: one card per clip (`title`, `year`, `network`, `role`, `note`, `src`, `poster`). Set `audio: true` for an audio clip (`.m4a`).
+- The reel loads metadata only; clip videos load when scrolled near, and only one plays at a time.
 
-Leave `id` as `""` to keep the empty slot. YouTube plays through the privacy-enhanced player.
+Original footage is not stored in this repo.
 
 ## Link previews
 
