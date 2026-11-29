@@ -35,6 +35,17 @@ Video lives in `media/` as self-hosted MP4 (H.264/AAC, 720p, `+faststart`, each 
 
 Original footage is not stored in this repo.
 
+## Reels (vertical video viewer)
+
+The "Reels" row on the main page links to `reels.html`, a full-screen, TikTok-style viewer: one video per screen (CSS scroll-snap), autoplay muted, tap for sound, pause when off screen, keyboard ↑ ↓ / M / Esc on desktop. Only the current and next video load. `reels.html#3` opens at the third reel. The "← Armand Vernay" control (and browser Back) returns to the site; "Contact" jumps to `index.html#contact`.
+
+To add a reel:
+
+1. Encode it vertical, H.264/AAC, 576×1024, faststart, ideally under ~8 MB:
+   `ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 30 -maxrate 600k -bufsize 1200k -vf "scale=576:1024,format=yuv420p" -c:a aac -b:a 64k -ac 1 -movflags +faststart media/reels/reel-5.mp4`
+2. Save a poster: `ffmpeg -ss 5 -i media/reels/reel-5.mp4 -frames:v 1 -q:v 8 media/reels/reel-5.jpg`
+3. Add `{ src, poster, caption }` to `reels.items` in `js/content.js` (leave `caption` empty if there is nothing obvious to say). The main-page row and the viewer both update.
+
 ## Link previews
 
 The title, description, and image shown when the URL is shared are in the `<head>` of `index.html`. Update those if the public summary changes. The share image is `images/og.png` (1200×630).

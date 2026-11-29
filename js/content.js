@@ -112,6 +112,21 @@ window.PORTFOLIO = {
     ],
   },
 
+  /* Reels: vertical videos shown on the main page and in the full-screen viewer (reels.html).
+     To add one: put reel-N.mp4 (H.264/AAC, 576×1024, +faststart) and reel-N.jpg in media/reels/,
+     then add an item here. Leave `caption` empty if there is nothing obvious to say. */
+  reels: {
+    kicker: "Reels",
+    title: "Reels",
+    lede: "Short vertical videos. Tap one to watch.",
+    items: [
+      { src: "media/reels/reel-1.mp4", poster: "media/reels/reel-1.jpg", caption: "Year by year, 2016–2026" },
+      { src: "media/reels/reel-2.mp4", poster: "media/reels/reel-2.jpg", caption: "Magnolias For Ever, en chinois" },
+      { src: "media/reels/reel-3.mp4", poster: "media/reels/reel-3.jpg", caption: "Mandarin on the street" },
+      { src: "media/reels/reel-4.mp4", poster: "media/reels/reel-4.jpg", caption: "Lisbonne ASMR · 11 novembre" },
+    ],
+  },
+
   profile: {
     kicker: "Profile",
     title: "Particulars",

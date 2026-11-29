@@ -182,6 +182,38 @@
     ]));
   }
 
+  function renderReels() {
+    var r = data.reels || {};
+    var items = r.items || [];
+    var s = document.getElementById("reels");
+    if (!s || !items.length) { if (s) s.hidden = true; return; }
+    var list = el("ol", { class: "reels-row" });
+    items.forEach(function (it, i) {
+      var label = (it.caption ? it.caption + ". " : "") + "Open reel " + (i + 1);
+      list.append(el("li", {}, [
+        el("a", { class: "reel-card", href: "reels.html#" + (i + 1), "aria-label": label }, [
+          el("span", { class: "reel-thumb" }, [
+            el("img", { src: safe(it.poster), alt: "", width: 576, height: 1024, loading: "lazy", decoding: "async" }),
+            el("span", { class: "reel-play", "aria-hidden": "true" }),
+          ]),
+          el("span", { class: "reel-label" }, [
+            el("span", { class: "reel-no", text: String(i + 1).padStart(2, "0") }),
+            it.caption ? el("span", { class: "reel-text", text: it.caption }) : null,
+          ]),
+        ]),
+      ]));
+    });
+    s.append(
+      el("header", { class: "section-head" }, [
+        kicker(r.kicker),
+        el("h2", { id: "reels-title", text: r.title }),
+        r.lede ? el("p", { class: "lede", text: r.lede }) : null,
+      ]),
+      list,
+      el("a", { class: "reels-open", href: "reels.html#1", text: "Open Reels" })
+    );
+  }
+
   function renderProfile() {
     var p = data.profile || {};
     var s = document.getElementById("profile");
@@ -437,6 +469,7 @@
   renderVoices();
   renderReel();
   renderWork();
+  renderReels();
   renderProfile();
   renderContact();
   renderFooter();
