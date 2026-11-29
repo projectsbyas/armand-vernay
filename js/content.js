@@ -61,7 +61,7 @@ var EN = {
     legalName: "Armand Vergnet",
     eyebrow: "Actor · Linguist",
     pronunciation: "ar-MAHND ver-NAY",
-    line: "Paris, Milan, Shanghai, Barcelona, Dubai, Lisbon.",
+    line: "Paris, Milan, Shanghai, Barcelona, New Orleans, Lisbon.",
     portrait: {
       img: "images/armand-portrait",
       widths: [640, 1040],
@@ -187,16 +187,16 @@ var EN = {
       ratio: [4, 5],
       alt: "Armand Vernay in a dark jacket, in front of a red bookshop shelf.",
     },
-    /* Every measurement shows imperial and metric. Eyes and base city to come. */
+    /* Every measurement shows metric first, then imperial. Eyes and base city to come. */
     stats: [
-      { label: "Height", value: "5′10″", metric: "178 cm" },
-      { label: "Weight", value: "165 lb", metric: "75 kg" },
+      { label: "Height", value: "178 cm", metric: "5′10″" },
+      { label: "Weight", value: "75 kg", metric: "165 lb" },
       { label: "Hair", value: "Curly, dark brown" },
       { label: "Eyes", value: "Green" },
       { label: "Playing age", value: "18–38" },
       { label: "Based in", value: "Lisbon, Portugal" },
       { label: "Work", value: "EU citizen · open to travel and relocation" },
-      { label: "Languages", value: "French, English, Persian (native) · Spanish, Mandarin (professional) · Italian (elementary)" },
+      { label: "Languages", value: "French, English, Persian (native) · Spanish, Mandarin (professional, HSK 3) · Italian (elementary)" },
     ],
     lists: [
       {
@@ -216,9 +216,8 @@ var EN = {
       {
         title: "Skills",
         rows: [
-          ["Languages", "Six languages. Mandarin HSK 3, used daily in luxury sales."],
           ["Sport", "Athletic; plays football (soccer)."],
-          ["Work eligibility", "EU citizen, eligible to work across the EU; open to international work, with management handling visas and permits as needed."],
+          ["Work eligibility", "Open to international work; management handles visas and permits as needed."],
           ["Driving", "Full driving licence."],
           ["French", "Certificat Voltaire, expert level (963/1000)."],
           ["Luxury & fashion", "Sales at Dior; fashion-show events."],
@@ -296,7 +295,7 @@ var FR = {
 
   hero: {
     eyebrow: "Acteur · Linguiste",
-    line: "Paris, Milan, Shanghai, Barcelone, Dubaï, Lisbonne.",
+    line: "Paris, Milan, Shanghai, Barcelone, La Nouvelle-Orléans, Lisbonne.",
     portrait: { alt: "Armand Vernay, assis à une table blanche, en T-shirt noir, les bras croisés, devant une palissade de roseaux." },
   },
 
@@ -371,7 +370,7 @@ var FR = {
       { label: "Âge de jeu", value: "18–38 ans" },
       { label: "Basé à", value: "Lisbonne, Portugal" },
       { label: "Travail", value: "Citoyen de l’UE · disponible pour voyager et déménager" },
-      { label: "Langues", value: "Français, anglais, persan (langues maternelles) · espagnol, mandarin (professionnel) · italien (notions)" },
+      { label: "Langues", value: "Français, anglais, persan (langues maternelles) · espagnol, mandarin (professionnel, HSK 3) · italien (notions)" },
     ],
     lists: [
       {
@@ -391,9 +390,8 @@ var FR = {
       {
         title: "Compétences",
         rows: [
-          ["Langues", "Six langues. Mandarin HSK 3, pratiqué au quotidien dans la vente de luxe."],
           ["Sport", "Sportif ; joue au football."],
-          ["Autorisation de travail", "Citoyen de l’UE, autorisé à travailler dans toute l’Union ; ouvert aux projets à l’international, son management se chargeant des visas et permis si besoin."],
+          ["Autorisation de travail", "Ouvert aux projets à l’international ; son management se charge des visas et permis si besoin."],
           ["Permis de conduire", "Permis de conduire complet."],
           ["Français", "Certificat Voltaire, niveau expert (963/1000)."],
           ["Luxe et mode", "Vente chez Dior ; événements liés aux défilés de mode."],
