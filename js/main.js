@@ -64,9 +64,7 @@
   function renderNav() {
     var nav = document.getElementById("nav");
     if (window.langToggle) nav.append(window.langToggle());
-    (data.nav || []).forEach(function (item) {
-      if (/^#[\w-]+$/.test(item.href)) nav.append(el("a", { href: item.href, text: item.label }));
-    });
+    window.navLinks(true).forEach(function (a) { nav.append(a); });
   }
 
   function renderHero() {
@@ -254,6 +252,7 @@
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? el("a", { class: "contact-email", href: href, text: email }) : null,
       c.agency ? el("p", { class: "contact-agency", text: c.agency }) : null,
       c.note ? el("p", { class: "fine", text: c.note }) : null,
+      c.notice ? el("p", { class: "notice", text: c.notice }) : null,
     ]));
   }
 

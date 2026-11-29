@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/reels.css">
   </head>
-  <body class="viewer">
+  <body class="viewer" data-page="reels">
     <header class="rv-bar">
       <a class="rv-back" id="rv-back" href="index.html"><span aria-hidden="true">←</span> Armand Vernay</a>
       <div class="rv-right" id="rv-right"><a class="rv-contact" href="index.html#contact">Contact</a></div>
@@ -23,7 +23,9 @@
     <noscript><p class="rv-noscript">Reels need JavaScript. <a href="index.html">Back to the site</a>.</p></noscript>
     <script src="js/content.js"></script>
     <script src="js/i18n.js"></script>
-    <script>var r = document.getElementById("rv-right"); if (window.langToggle) r.insertBefore(window.langToggle(), r.firstChild);</script>
+    <script>var r = document.getElementById("rv-right"); var c = r.querySelector(".rv-contact"); var links = window.navLinks(false);
+      if (window.langToggle) r.insertBefore(window.langToggle(), c);
+      links.forEach(function (a) { if (a.getAttribute("href") === "index.html#contact") { c.textContent = a.textContent; } else { a.className = "rv-link"; r.insertBefore(a, c); } });</script>
     <script src="js/reels.js"></script>
   </body>
 </html>

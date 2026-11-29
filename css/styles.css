@@ -139,8 +139,19 @@ p { margin: 0; }
   background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease);
 }
 .nav a:hover::after { transform: scaleX(1); }
+.nav a[aria-current="page"]::after { transform: scaleX(1); }
+.wordmark { white-space: nowrap; }
+.nav a { white-space: nowrap; }
 @media (max-width: 640px) {
-  .nav a:not([href="#contact"]):not([href="#reel"]) { display: none; }
+  .site-header { padding: 0 1.1rem; }
+  .nav { gap: 0.8rem; }
+  .wordmark, .nav a, .lang { font-size: 0.62rem; letter-spacing: 0.12em; }
+  .lang { gap: 0.25em; }
+}
+@media (max-width: 380px) {
+  .site-header { padding: 0 0.9rem; }
+  .wordmark, .nav a, .lang { font-size: 0.56rem; letter-spacing: 0.07em; }
+  .nav { gap: 0.6rem; }
 }
 
 /* ---------- hero ---------- */
@@ -346,6 +357,7 @@ p { margin: 0; }
 .contact-email:hover { background-size: 100% 1px; }
 .contact-agency { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
 .fine { margin-top: 1.4rem; font-size: 0.8rem; color: var(--muted); }
+.notice { margin: 3rem auto 0; max-width: 30rem; font-size: 0.62rem; line-height: 1.6; letter-spacing: 0.04em; color: var(--muted); opacity: 0.85; }
 
 /* ---------- footer ---------- */
 .site-footer {
@@ -384,3 +396,30 @@ p { margin: 0; }
   .reels-row li { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .reel-thumb img { transition: none; } }
+
+/* ---------- testimonials page ---------- */
+.quotes { position: relative; height: calc(100vh + var(--n, 5) * 70vh); }
+.quotes-pin {
+  position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; padding: var(--header) var(--gutter) 0;
+}
+.quotes-pin .kicker { position: absolute; top: calc(var(--header) + 1.6rem); left: 0; right: 0; }
+.quote-list { position: relative; width: 100%; max-width: 62rem; height: clamp(15rem, 52vh, 26rem); }
+.quote {
+  position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem;
+  opacity: 0; filter: blur(6px); transform: translateY(1.6rem); pointer-events: none;
+  transition: opacity 0.9s var(--ease), filter 0.9s var(--ease), transform 1.1s var(--ease);
+}
+.quote.is-past { transform: translateY(-1.6rem); }
+.quote.is-active { opacity: 1; filter: none; transform: none; pointer-events: auto; }
+.quote blockquote { margin: 0; }
+.quote p { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(2.2rem, 7vw, 5.6rem); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+.quote figcaption { font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-2); }
+.quote-count { position: absolute; bottom: 2.2rem; left: 0; right: 0; margin: 0; font-size: 0.68rem; letter-spacing: 0.24em; color: var(--muted); }
+.quotes.is-static { height: auto; padding: calc(var(--header) + 4rem) 0 4rem; }
+.quotes.is-static .quotes-pin { position: static; height: auto; display: block; padding-top: 0; }
+.quotes.is-static .quotes-pin .kicker { position: static; margin-bottom: 3rem; }
+.quotes.is-static .quote-list { height: auto; display: grid; gap: 3.5rem; max-width: 52rem; margin: 0 auto; }
+.quotes.is-static .quote { position: static; opacity: 1; filter: none; transform: none; transition: none; }
+.quotes.is-static .quote p { font-size: clamp(1.9rem, 5vw, 3.4rem); }
+@media (prefers-reduced-motion: reduce) { .quote { transition: none; } }
