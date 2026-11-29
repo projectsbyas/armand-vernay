@@ -43,6 +43,10 @@ Video lives in `media/` as self-hosted MP4 (H.264/AAC, 720p, `+faststart`, each 
 
 Original footage is not stored in this repo.
 
+## Arts & culture
+
+The "Arts & culture / Appearances" section (after Reels, before Profile) is driven by `arts.items` in `js/content.js` (`{ title, year, role, detail, src, poster }` in `EN`; French `title`, `role`, `detail` at the same position in `FR`). Its first item is the *Sapiens tells us* film (sens-fiction.org/sapiens-tells-us/), cut from two black-and-white sequences on that page; the credit text there comes only from that page.
+
 ## Reels (vertical video viewer)
 
 The "Reels" row on the main page links to `reels.html`, a full-screen, TikTok-style viewer: one video per screen (CSS scroll-snap), autoplay muted, tap for sound, pause when off screen, keyboard ↑ ↓ / M / Esc on desktop. Only the current and next video load. `reels.html#3` opens at the third reel. The "← Armand Vernay" control (and browser Back) returns to the site; "Contact" jumps to `index.html#contact`.

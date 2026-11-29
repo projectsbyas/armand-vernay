@@ -161,6 +161,23 @@ var EN = {
     ],
   },
 
+  /* Arts & culture: film and exhibition appearances. Credits come only from the project page
+     (https://sens-fiction.org/sapiens-tells-us/). Add more items here; each needs src + poster. */
+  arts: {
+    kicker: "Arts & culture",
+    title: "Appearances",
+    items: [
+      {
+        title: "Sapiens tells us",
+        year: "2020",
+        role: "Actor",
+        detail: "Sens-Fiction exhibition · Lille Métropole 2020 World Design Capital",
+        src: "media/sapiens-tells-us-exhibition-film.mp4",
+        poster: "media/sapiens-tells-us-exhibition-film.jpg",
+      },
+    ],
+  },
+
   profile: {
     kicker: "Profile",
     title: "Particulars",
@@ -327,6 +344,18 @@ var FR = {
       { caption: "Magnolias For Ever, en chinois" },
       { caption: "Du mandarin dans la rue" },
       { caption: "Lisbonne ASMR · 11 novembre" },
+    ],
+  },
+
+  arts: {
+    kicker: "Arts et culture",
+    title: "Participations",
+    items: [
+      {
+        title: "Sapiens se la raconte",
+        role: "Acteur",
+        detail: "Exposition Sens-Fiction · Lille Métropole World Design Capital 2020",
+      },
     ],
   },
 

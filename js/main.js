@@ -181,6 +181,42 @@
     ]));
   }
 
+  /* Arts & culture: film/exhibition appearances. Same card pattern as Television & radio, but unpinned. */
+  function renderArts() {
+    var a = data.arts || {};
+    var items = a.items || [];
+    var s = document.getElementById("arts");
+    if (!s || !items.length) { if (s) s.hidden = true; return; }
+    var list = el("ol", { class: "arts-list" });
+    items.forEach(function (it, i) {
+      var meta = [it.year, it.network, it.role].filter(Boolean).join(" · ");
+      list.append(el("li", { class: "card" }, [
+        el("div", { class: "card-media" }, [
+          el("video", {
+            class: "card-video", muted: true, playsinline: true, loop: true, preload: "none",
+            poster: safe(it.poster) || null, "data-src": safe(it.src), width: 960, height: 540,
+            "aria-label": it.title,
+          }),
+          el("button", { class: "card-sound", type: "button", "aria-pressed": "false", "aria-label": window.t("soundFor") + it.title, text: window.t("soundOff") }),
+        ]),
+        el("div", { class: "card-cap" }, [
+          el("span", { class: "card-no", text: String(i + 1).padStart(2, "0") }),
+          el("h3", { class: "card-title", text: it.title }),
+          el("p", { class: "card-meta", text: meta }),
+          it.detail ? el("p", { class: "card-detail", text: it.detail }) : null,
+        ]),
+      ]));
+    });
+    s.append(
+      el("header", { class: "section-head" }, [
+        kicker(a.kicker),
+        el("h2", { id: "arts-title", text: a.title }),
+        a.lede ? el("p", { class: "lede", text: a.lede }) : null,
+      ]),
+      list
+    );
+  }
+
   function renderReels() {
     var r = data.reels || {};
     var items = r.items || [];
@@ -458,6 +494,39 @@
     update();
   }
 
+  /* Arts & culture: play muted while in view, pause when out; one sound source at a time. */
+  function setupArts() {
+    var section = document.getElementById("arts");
+    if (!section || section.hidden) return;
+    var cards = Array.prototype.slice.call(section.querySelectorAll(".card"));
+    function attach(v) {
+      if (v && v.dataset.src) { v.src = v.dataset.src; v.preload = "metadata"; delete v.dataset.src; }
+    }
+    cards.forEach(function (card) {
+      var v = card.querySelector(".card-video");
+      var btn = card.querySelector(".card-sound");
+      if (!v) return;
+      v.muted = true;
+      if (btn) btn.addEventListener("click", function () {
+        v.muted = !v.muted;
+        btn.setAttribute("aria-pressed", String(!v.muted));
+        btn.textContent = v.muted ? window.t("soundOff") : window.t("soundOn");
+        if (!v.muted) { attach(v); v.play().catch(function () {}); }
+      });
+      if (REDUCED.matches || !("IntersectionObserver" in window)) {
+        v.setAttribute("controls", ""); attach(v);
+        if (btn) btn.hidden = true;
+        return;
+      }
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { attach(v); v.play().catch(function () {}); }
+          else if (!v.paused) v.pause();
+        });
+      }, { threshold: 0.4 }).observe(card);
+    });
+  }
+
   function setupHeader() {
     var header = document.querySelector(".site-header");
     var on = false;
@@ -476,6 +545,7 @@
   renderReel();
   renderWork();
   renderReels();
+  renderArts();
   renderProfile();
   renderContact();
   renderFooter();
@@ -484,5 +554,6 @@
   setupVoices();
   setupReel();
   setupWork();
+  setupArts();
   if (window.restoreScroll) window.restoreScroll();
 })();

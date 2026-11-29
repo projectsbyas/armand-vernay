@@ -320,6 +320,16 @@ p { margin: 0; }
 .work.is-static .card { opacity: 1; }
 .work.is-static .card-sound { display: none; }
 
+/* ---------- arts & culture ---------- */
+.arts { padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) clamp(3rem, 7vw, 6rem); }
+.arts .section-head h2 { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1; margin-top: 0.8rem; }
+.arts-list { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 2.2rem; }
+.arts .card { padding: 0; margin: 0; max-width: none; opacity: 1; }
+@media (min-width: 960px) {
+  .arts { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: center; }
+  .arts-list { margin-top: 0; max-width: 52rem; }
+}
+
 /* ---------- profile ---------- */
 .profile { background: var(--bg-2); }
 .profile-grid { display: grid; gap: 3.5rem; }
