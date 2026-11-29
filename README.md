@@ -10,29 +10,28 @@ The site is plain HTML, CSS, and JavaScript. There is no build step and no conta
 
 ## Edit the words
 
-Open [`js/content.js`](js/content.js). That file holds the name, tagline, pronunciation, biography, stats, credits, and contact details.
+Open [`js/content.js`](js/content.js). That file holds the name, pronunciation, the six-language line, biography, particulars, credits, and contact details.
 
 Write stressed syllables in CAPITALS: `ar-MAHND ver-NAY`.
 
 Save, commit, and push to `main`. Refresh to preview.
 
-## Swap the headshots
+## Layout
 
-The "Stills" section currently shows frames from Armand's TV appearances (`images/still-*.jpg`, 800×1000). Studio headshots will replace them. The old `images/headshot-0*.svg` files are unused placeholders.
+One page, in order: hero portrait → "six languages" line (scroll changes the language) → reel (plays muted when in view and docks to the right while the bio scrolls beside it; sound toggle) → On screen credits (the credit in the middle of the screen drives a sticky preview; inline players on phones) → Particulars → Contact.
 
-1. Export portraits as `.jpg` or `.webp`, ratio 4:5, about 1600 pixels tall, under ~300 KB.
-2. Put the file in `images/` (for example `images/headshot-01.jpg`).
-3. In `js/content.js`, point `src` at the new file, write a real `alt` description, and set `placeholder` to `false`.
+Effects are plain JavaScript (IntersectionObserver + one scroll handler). With "reduce motion" switched on, nothing autoplays or moves and the reel shows normal controls.
 
-The opening portrait is `hero.portrait`; the About photo is `about.image`.
+## Photos
+
+`images/` holds WebP + JPG pairs at several widths (`armand-portrait-640/1040`, `armand-bookshop-480/858`). In `js/content.js` a photo is `{ img: "images/name", widths: [...], ratio: [4, 5], alt: "..." }`. To add a headshot, export 4:5 at those widths in both formats and point `hero.portrait` or `profile.photo` at it.
 
 ## Reel and clips
 
 Video lives in `media/` as self-hosted MP4 (H.264/AAC, 720p, `+faststart`, each under ~15 MB) with a poster JPG of the same name.
 
-- `reel.src` / `reel.poster` in `js/content.js` is the highlight reel. Clear `src` and set `reel.provider` (`"youtube"`/`"vimeo"`) and `reel.id` to embed a hosted reel instead.
-- `clips.items` is the "On screen" gallery: one card per clip (`title`, `year`, `network`, `role`, `note`, `src`, `poster`). Set `audio: true` for an audio clip (`.m4a`).
-- The reel loads metadata only; clip videos load when scrolled near, and only one plays at a time.
+- `reel.src` / `reel.poster`: the highlight reel.
+- `work.items`: one credit per show (`title`, `year`, `network`, `role`, `detail`, plus `src` + `poster` for video or `audio` for an `.m4a`).
 
 Original footage is not stored in this repo.
 
