@@ -349,7 +349,7 @@ var FR = {
 
   arts: {
     kicker: "Arts et culture",
-    title: "Participations",
+    title: "Apparitions",
     items: [
       {
         title: "Sapiens se la raconte",
