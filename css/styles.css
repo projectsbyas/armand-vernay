@@ -161,7 +161,7 @@ p { margin: 0; }
   position: sticky; top: 0; box-sizing: border-box; min-height: 100svh;
   padding: calc(var(--header) + 2rem) var(--gutter) 3rem;
 }
-.hero-film-space { height: var(--film-extra, 50svh); }
+.hero-film-space { height: var(--film-extra, 70svh); }
 .hero-grid {
   display: grid;
   gap: 2.5rem;
