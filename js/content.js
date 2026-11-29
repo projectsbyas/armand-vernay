@@ -151,11 +151,11 @@ var EN = {
      To add one: put reel-N.mp4 (H.264/AAC, 576×1024, +faststart) and reel-N.jpg in media/reels/,
      then add an item here. Leave `caption` empty if there is nothing obvious to say. */
   reels: {
-    kicker: "Reels",
+    kicker: "Social media",
     title: "Reels",
     lede: "Short vertical videos. Tap one to watch.",
     items: [
-      { src: "media/reels/reel-1.mp4", poster: "media/reels/reel-1.jpg", caption: "Social media" },
+      { src: "media/reels/reel-1.mp4", poster: "media/reels/reel-1.jpg", caption: "Year to year transformation" },
       { src: "media/reels/reel-2.mp4", poster: "media/reels/reel-2.jpg", caption: "Magnolias For Ever, en chinois" },
       { src: "media/reels/reel-3.mp4", poster: "media/reels/reel-3.jpg", caption: "Mandarin on the street" },
       { src: "media/reels/reel-4.mp4", poster: "media/reels/reel-4.jpg", caption: "Lisbonne ASMR · 11 novembre" },
@@ -321,11 +321,11 @@ var FR = {
   },
 
   reels: {
-    kicker: "Reels",
+    kicker: "Réseaux sociaux",
     title: "Reels",
     lede: "De courtes vidéos verticales. Touchez-en une pour la regarder.",
     items: [
-      { caption: "Réseaux sociaux" },
+      { caption: "Transformation au fil des ans" },
       { caption: "Magnolias For Ever, en chinois" },
       { caption: "Du mandarin dans la rue" },
       { caption: "Lisbonne ASMR · 11 novembre" },
