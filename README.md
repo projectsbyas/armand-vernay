@@ -12,7 +12,7 @@ The site is plain HTML, CSS, and JavaScript. There is no build step and no conta
 
 Open [`js/content.js`](js/content.js). That file holds the name (and an optional pronunciation, empty for now), the six-language line, biography, particulars, credits, and contact details.
 
-Write stressed syllables in CAPITALS: `ar-MAHND ver-NAY`.
+Write stressed syllables in CAPITALS. Leave `hero.pronunciation` empty (as it is now) to show no pronunciation line.
 
 Save, commit, and push to `main`. Refresh to preview.
 
