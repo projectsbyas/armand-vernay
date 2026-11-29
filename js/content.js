@@ -107,7 +107,7 @@ var EN = {
     title: "On camera",
     src: "media/armand-vernay-tv-highlights.mp4",
     poster: "media/armand-vernay-tv-highlights.jpg",
-    caption: "Highlights · French television, 2023–2025",
+    caption: "Highlights",
     /* Short paragraphs that scroll beside the docked reel. */
     copy: [
       "Armand Vergnet is an actor and linguist, half French and half Iranian, native in French and professional in English, Persian, Spanish and Mandarin. Years spent living and working in six cities give him an easy international range.",
@@ -381,7 +381,7 @@ var FR = {
 
   reel: {
     title: "Devant la caméra",
-    caption: "Extraits · télévision française, 2023–2025",
+    caption: "Extraits",
     copy: [
       "Armand Vergnet est acteur et linguiste, mi-français, mi-iranien : le français est sa langue maternelle, l’anglais, le persan, l’espagnol et le mandarin ses langues de travail. Des années passées à vivre et à travailler dans six villes lui donnent une aisance internationale naturelle.",
       "Il s’est formé au cinéma à l’ECIB – Escola de Cinema de Barcelona, où il a écrit et réalisé son propre court métrage et joué dans ceux de ses camarades. Il étudie aussi la phonétique et la phonologie à l’Université de Rouen.",
