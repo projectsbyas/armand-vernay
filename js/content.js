@@ -20,7 +20,7 @@ var EN = {
     title: "Armand Vergnet — Actor",
     description:
       "Armand Vergnet, actor and linguist. French, English and Persian, with Spanish, Mandarin and Italian. Reel, credits, particulars, contact.",
-    siteUrl: "https://projectsbyas.github.io/armand-vernay/",
+    siteUrl: "https://www.armandvergnet.com/",
     reelsTitle: "Reels — Armand Vergnet",
     reelsDescription: "Short vertical videos by actor and linguist Armand Vergnet.",
     testimonialsTitle: "Testimonials — Armand Vergnet",

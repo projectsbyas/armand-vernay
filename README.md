@@ -4,7 +4,9 @@ Portfolio for actor **Armand Vergnet**.
 
 Published with GitHub Pages from the root of `main`:
 
-https://projectsbyas.github.io/armand-vernay/
+https://www.armandvergnet.com/
+
+It is still published from this GitHub Pages repo (custom domain set by the `CNAME` file).
 
 The site is plain HTML, CSS, and JavaScript. There is no build step and no contact form. The email button opens the visitor’s mail app.
 
