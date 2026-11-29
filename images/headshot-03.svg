@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img">
+  <title>Placeholder headshot 3 — replace this file</title>
+  <defs>
+    <radialGradient id="spot" cx="34%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#5a5148"/>
+      <stop offset="42%" stop-color="#322d29"/>
+      <stop offset="100%" stop-color="#141210"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="72%" stop-color="#000" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="#1a1714"/>
+  <rect width="800" height="1000" fill="url(#spot)"/>
+  <rect x="36" y="36" width="728" height="928" fill="none" stroke="#e4d0ae" stroke-opacity="0.28" stroke-width="1"/>
+  <path d="M56 56h64M56 56v64" fill="none" stroke="#e4d0ae" stroke-opacity="0.85" stroke-width="1.25"/>
+  <path d="M744 56h-64M744 56v64" fill="none" stroke="#e4d0ae" stroke-opacity="0.85" stroke-width="1.25"/>
+  <path d="M56 944h64M56 944v-64" fill="none" stroke="#e4d0ae" stroke-opacity="0.85" stroke-width="1.25"/>
+  <path d="M744 944h-64M744 944v-64" fill="none" stroke="#e4d0ae" stroke-opacity="0.85" stroke-width="1.25"/>
+  <ellipse cx="330" cy="405" rx="118" ry="156" fill="none" stroke="#f3eee6" stroke-opacity="0.22" stroke-width="1.25"/>
+  <path d="M210 810c40-130 70-190 120-190 70 0 100 70 150 190" fill="none" stroke="#f3eee6" stroke-opacity="0.18" stroke-width="1.25"/>
+  
+  <rect width="800" height="1000" fill="url(#fade)"/>
+  <text x="400" y="868" text-anchor="middle" fill="#e4d0ae" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="28" letter-spacing="7">REPLACE</text>
+  <text x="400" y="906" text-anchor="middle" fill="#d4cdc2" font-family="Arial, 'Noto Sans', sans-serif" font-size="15" letter-spacing="3.5">PROFILE</text>
+  <text x="400" y="938" text-anchor="middle" fill="#b7aea3" font-family="Arial, 'Noto Sans', sans-serif" font-size="13" letter-spacing="2">headshot-03.svg</text>
+</svg>
