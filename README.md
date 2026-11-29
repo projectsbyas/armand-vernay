@@ -1,6 +1,6 @@
-# Armand Vernay
+# Armand Vergnet
 
-Portfolio for actor **Armand Vernay** (legal name Armand Vergnet).
+Portfolio for actor **Armand Vergnet**.
 
 Published with GitHub Pages from the root of `main`:
 
@@ -10,7 +10,7 @@ The site is plain HTML, CSS, and JavaScript. There is no build step and no conta
 
 ## Edit the words
 
-Open [`js/content.js`](js/content.js). That file holds the name, pronunciation, the six-language line, biography, particulars, credits, and contact details.
+Open [`js/content.js`](js/content.js). That file holds the name (and an optional pronunciation, empty for now), the six-language line, biography, particulars, credits, and contact details.
 
 Write stressed syllables in CAPITALS: `ar-MAHND ver-NAY`.
 
@@ -49,7 +49,7 @@ The "Arts & culture / Appearances" section (after Television & radio, before Ree
 
 ## Reels (vertical video viewer)
 
-The "Reels" row on the main page links to `reels.html`, a full-screen, TikTok-style viewer: one video per screen (CSS scroll-snap), autoplay muted, tap for sound, pause when off screen, keyboard ↑ ↓ / M / Esc on desktop. Only the current and next video load. `reels.html#3` opens at the third reel. The "← Armand Vernay" control (and browser Back) returns to the site; "Contact" jumps to `index.html#contact`.
+The "Reels" row on the main page links to `reels.html`, a full-screen, TikTok-style viewer: one video per screen (CSS scroll-snap), autoplay muted, tap for sound, pause when off screen, keyboard ↑ ↓ / M / Esc on desktop. Only the current and next video load. `reels.html#3` opens at the third reel. The "← Armand Vergnet" control (and browser Back) returns to the site; "Contact" jumps to `index.html#contact`.
 
 To add a reel:
 

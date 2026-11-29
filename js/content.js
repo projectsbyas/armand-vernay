@@ -1,5 +1,5 @@
 /* =============================================================================
-   ARMAND VERNAY — SITE CONTENT
+   ARMAND VERGNET — SITE CONTENT
    Edit this file to change what the page says. Save, commit, push. No build.
 
    Two languages: `EN` is the full English content (and holds everything that is not
@@ -8,7 +8,7 @@
    in EN, add its French text at the same position in FR. Visitors switch with the
    EN / FR toggle in the header, or ?lang=fr. Their choice is remembered.
 
-   Pronunciation: stressed syllables in CAPITALS (ar-MAHND ver-NAY).
+   Pronunciation (hero.pronunciation, optional): stressed syllables in CAPITALS; leave empty to show nothing.
    Images: images/ (WebP + JPG pairs; `img` is the base name, `widths` the sizes).
    Video:  media/  (H.264/AAC 720p MP4, -movflags +faststart, poster JPG alongside).
    Link-preview tags live in the <head> of index.html; keep them in step.
@@ -16,14 +16,14 @@
 
 var EN = {
   meta: {
-    title: "Armand Vernay — Actor",
+    title: "Armand Vergnet — Actor",
     description:
-      "Armand Vernay (Armand Vergnet), actor and linguist. French, English and Persian, with Spanish, Mandarin and Italian. Reel, credits, particulars, contact.",
+      "Armand Vergnet, actor and linguist. French, English and Persian, with Spanish, Mandarin and Italian. Reel, credits, particulars, contact.",
     siteUrl: "https://projectsbyas.github.io/armand-vernay/",
-    reelsTitle: "Reels — Armand Vernay",
-    reelsDescription: "Short vertical videos by actor and linguist Armand Vernay.",
-    testimonialsTitle: "Testimonials — Armand Vernay",
-    testimonialsDescription: "What the people who know Armand Vernay say about him. Tongue in cheek.",
+    reelsTitle: "Reels — Armand Vergnet",
+    reelsDescription: "Short vertical videos by actor and linguist Armand Vergnet.",
+    testimonialsTitle: "Testimonials — Armand Vergnet",
+    testimonialsDescription: "What the people who know Armand Vergnet say about him. Tongue in cheek.",
   },
 
   /* Small interface strings. */
@@ -57,16 +57,15 @@ var EN = {
 
   hero: {
     firstName: "Armand",
-    lastName: "Vernay",
-    legalName: "Armand Vergnet",
+    lastName: "Vergnet",
     eyebrow: "Actor · Linguist",
-    pronunciation: "ar-MAHND ver-NAY",
+    pronunciation: "",
     line: "Paris, Milan, Shanghai, Barcelona, New Orleans, Lisbon.",
     portrait: {
       img: "images/armand-portrait",
       widths: [640, 1040],
       ratio: [4, 5],
-      alt: "Armand Vernay, seated at a white table in a black T-shirt, arms folded, in front of a reed fence.",
+      alt: "Armand Vergnet, seated at a white table in a black T-shirt, arms folded, in front of a reed fence.",
     },
   },
 
@@ -90,7 +89,7 @@ var EN = {
     caption: "Highlights · French television, 2023–2025",
     /* Short paragraphs that scroll beside the docked reel. */
     copy: [
-      "Armand Vernay is an actor and linguist, native in French, English and Persian and professional in Spanish and Mandarin. Years spent living and working in six cities give him an easy international range.",
+      "Armand Vergnet is an actor and linguist, native in French, English and Persian and professional in Spanish and Mandarin. Years spent living and working in six cities give him an easy international range.",
       "He trained in filmmaking at ECIB – Escola de Cinema de Barcelona, writing and directing his own short and acting in his classmates’. He also studies phonetics and phonology at the Université de Rouen.",
       "French audiences have seen him as a contestant on Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible and RTL’s Quitte ou double: quick, warm and at ease in front of an audience.",
     ],
@@ -185,12 +184,12 @@ var EN = {
       img: "images/armand-bookshop",
       widths: [480, 858],
       ratio: [4, 5],
-      alt: "Armand Vernay in a dark jacket, in front of a red bookshop shelf.",
+      alt: "Armand Vergnet in a dark jacket, in front of a red bookshop shelf.",
     },
     /* Every measurement shows metric first, then imperial. Eyes and base city to come. */
     stats: [
-      { label: "Height", value: "178 cm", metric: "5′10″" },
-      { label: "Weight", value: "75 kg", metric: "165 lb" },
+      { label: "Height", value: "177 cm", metric: "5′10″" },
+      { label: "Weight", value: "67 kg", metric: "148 lb" },
       { label: "Hair", value: "Curly, dark brown" },
       { label: "Eyes", value: "Green" },
       { label: "Playing age", value: "18–38" },
@@ -245,7 +244,7 @@ var EN = {
     title: "Representation",
     agency: "",
     email: "booking@example.com",
-    subject: "Inquiry — Armand Vernay",
+    subject: "Inquiry — Armand Vergnet",
     note: "Placeholder address until booking is set up.",
     notice: "Due to the volume of enquiries received, please note that Armand is not available for sperm donation. Requests of this nature will not receive a response.",
     socials: [],
@@ -257,13 +256,13 @@ var EN = {
    Show titles stay in French. */
 var FR = {
   meta: {
-    title: "Armand Vernay — Acteur",
+    title: "Armand Vergnet — Acteur",
     description:
-      "Armand Vernay (Armand Vergnet), acteur et linguiste. Français, anglais et persan, avec l’espagnol, le mandarin et l’italien. Extraits, parcours, fiche artiste, contact.",
-    reelsTitle: "Reels — Armand Vernay",
-    reelsDescription: "De courtes vidéos verticales de l’acteur et linguiste Armand Vernay.",
-    testimonialsTitle: "Témoignages — Armand Vernay",
-    testimonialsDescription: "Ce que disent de lui ceux qui connaissent Armand Vernay. Avec un clin d’œil.",
+      "Armand Vergnet, acteur et linguiste. Français, anglais et persan, avec l’espagnol, le mandarin et l’italien. Extraits, parcours, fiche artiste, contact.",
+    reelsTitle: "Reels — Armand Vergnet",
+    reelsDescription: "De courtes vidéos verticales de l’acteur et linguiste Armand Vergnet.",
+    testimonialsTitle: "Témoignages — Armand Vergnet",
+    testimonialsDescription: "Ce que disent de lui ceux qui connaissent Armand Vergnet. Avec un clin d’œil.",
   },
 
   ui: {
@@ -296,7 +295,7 @@ var FR = {
   hero: {
     eyebrow: "Acteur · Linguiste",
     line: "Paris, Milan, Shanghai, Barcelone, La Nouvelle-Orléans, Lisbonne.",
-    portrait: { alt: "Armand Vernay, assis à une table blanche, en T-shirt noir, les bras croisés, devant une palissade de roseaux." },
+    portrait: { alt: "Armand Vergnet, assis à une table blanche, en T-shirt noir, les bras croisés, devant une palissade de roseaux." },
   },
 
   voices: {
@@ -315,7 +314,7 @@ var FR = {
     title: "Devant la caméra",
     caption: "Extraits · télévision française, 2023–2025",
     copy: [
-      "Armand Vernay est acteur et linguiste : le français, l’anglais et le persan sont ses langues maternelles, l’espagnol et le mandarin ses langues de travail. Des années passées à vivre et à travailler dans six villes lui donnent une aisance internationale naturelle.",
+      "Armand Vergnet est acteur et linguiste : le français, l’anglais et le persan sont ses langues maternelles, l’espagnol et le mandarin ses langues de travail. Des années passées à vivre et à travailler dans six villes lui donnent une aisance internationale naturelle.",
       "Il s’est formé au cinéma à l’ECIB – Escola de Cinema de Barcelona, où il a écrit et réalisé son propre court métrage et joué dans ceux de ses camarades. Il étudie aussi la phonétique et la phonologie à l’Université de Rouen.",
       "Le public français l’a vu candidat dans Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible et Quitte ou double sur RTL : vif, chaleureux et à l’aise devant un public.",
     ],
@@ -361,7 +360,7 @@ var FR = {
   profile: {
     kicker: "Profil",
     title: "Fiche artiste",
-    photo: { alt: "Armand Vernay en veste sombre, devant une étagère de librairie rouge." },
+    photo: { alt: "Armand Vergnet en veste sombre, devant une étagère de librairie rouge." },
     stats: [
       { label: "Taille" },
       { label: "Poids" },
@@ -416,7 +415,7 @@ var FR = {
   contact: {
     kicker: "Contact",
     title: "Représentation",
-    subject: "Demande — Armand Vernay",
+    subject: "Demande — Armand Vergnet",
     note: "Adresse provisoire, en attendant la mise en place des réservations.",
     notice: "En raison du nombre important de demandes reçues, nous précisons qu’Armand n’est pas disponible pour le don de sperme. Les demandes de cette nature ne recevront pas de réponse.",
   },

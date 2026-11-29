@@ -76,7 +76,7 @@
         el("span", { text: h.firstName }),
         el("span", { class: "it", text: h.lastName }),
       ]),
-      el("p", { class: "pron", translate: "no" }, [pron(h.pronunciation)]),
+      h.pronunciation ? el("p", { class: "pron", translate: "no" }, [pron(h.pronunciation)]) : null,
       h.line ? el("p", { class: "hero-line", text: h.line }) : null,
     ]);
     var fig = el("figure", { class: "hero-portrait" }, [
