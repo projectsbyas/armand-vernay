@@ -128,9 +128,9 @@
       video,
       el("div", { class: "reel-bar" }, [el("span", { class: "reel-cap", text: r.caption || "" }), sound]),
     ]);
-    var head = el("header", { class: "reel-head" }, [
-      kicker(r.kicker), el("h2", { id: "reel-title", text: r.title || "Reel" }),
-    ]);
+    var head = el("header", { class: "reel-head" }, (r.kicker ? [kicker(r.kicker)] : []).concat([
+      el("h2", { id: "reel-title", text: r.title || "Reel" }),
+    ]));
     var copy = el("div", { class: "reel-copy" });
     (r.copy || []).forEach(function (p) { copy.append(el("p", { class: "reel-para", text: p })); });
     s.append(el("div", { class: "reel-sticky" }, [head, stage]), copy);

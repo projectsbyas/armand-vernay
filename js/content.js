@@ -84,7 +84,6 @@ var EN = {
   },
 
   reel: {
-    kicker: "Reel",
     title: "On camera",
     src: "media/armand-vernay-tv-highlights.mp4",
     poster: "media/armand-vernay-tv-highlights.jpg",
@@ -297,7 +296,6 @@ var FR = {
   },
 
   reel: {
-    kicker: "Reel",
     title: "Devant la caméra",
     caption: "Extraits · télévision française, 2023–2025",
     copy: [
