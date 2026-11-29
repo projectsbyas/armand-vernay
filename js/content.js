@@ -160,12 +160,31 @@ var EN = {
     ],
   },
 
-  /* Arts & culture: film and exhibition appearances. Credits come only from the project page
-     (https://sens-fiction.org/sapiens-tells-us/). Add more items here; each needs src + poster. */
+  /* Arts & culture: film, exhibition and stage appearances, newest first. Credits come only from
+     (a) the Sens-Fiction project page (https://sens-fiction.org/sapiens-tells-us/) for Sapiens, and
+     (b) the on-screen title cards of the 2023 demo reel for Les Dieux (2021), Digitilis (2020) and
+     Art (Yasmina Reza) (2019), plus the user's statement that he made and acted in Les Dieux.
+     Nothing else (no director/theatre/character names) is claimed. Each item needs src + poster. */
   arts: {
     kicker: "Arts & culture",
     title: "Appearances",
     items: [
+      {
+        title: "Les Dieux",
+        year: "2021",
+        role: "Actor",
+        detail: "Film he made and acted in",
+        src: "media/les-dieux-2021.mp4",
+        poster: "media/les-dieux-2021.jpg",
+      },
+      {
+        title: "Digitilis",
+        year: "2020",
+        role: "Actor",
+        detail: "Short film",
+        src: "media/digitilis-2020.mp4",
+        poster: "media/digitilis-2020.jpg",
+      },
       {
         title: "Sapiens tells us",
         year: "2020",
@@ -173,6 +192,14 @@ var EN = {
         detail: "Sens-Fiction exhibition · Lille Métropole 2020 World Design Capital",
         src: "media/sapiens-tells-us-exhibition-film.mp4",
         poster: "media/sapiens-tells-us-exhibition-film.jpg",
+      },
+      {
+        title: "Art (Yasmina Reza)",
+        year: "2019",
+        role: "Actor",
+        detail: "Play",
+        src: "media/art-yasmina-reza-2019.mp4",
+        poster: "media/art-yasmina-reza-2019.jpg",
       },
     ],
   },
@@ -349,11 +376,14 @@ var FR = {
     kicker: "Arts et culture",
     title: "Apparitions",
     items: [
+      { title: "Les Dieux", role: "Acteur", detail: "Film qu’il a fait et dans lequel il joue" },
+      { title: "Digitilis", role: "Acteur", detail: "Court métrage" },
       {
         title: "Sapiens se la raconte",
         role: "Acteur",
         detail: "Exposition Sens-Fiction · Lille Métropole World Design Capital 2020",
       },
+      { title: "Art (Yasmina Reza)", role: "Acteur", detail: "Pièce de théâtre" },
     ],
   },
 
