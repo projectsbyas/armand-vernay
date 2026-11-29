@@ -41,6 +41,7 @@
         srcset: set("jpg"),
         sizes: sizes,
         alt: p.alt || "",
+        style: p.pos && /^[\d.% ]+$/.test(p.pos) ? "object-position:" + p.pos : null,
         width: largest,
         height: Math.round(largest * ratio[1] / ratio[0]),
         loading: eager ? "eager" : "lazy",
@@ -79,11 +80,19 @@
       h.pronunciation ? el("p", { class: "pron", translate: "no" }, [pron(h.pronunciation)]) : null,
       h.line ? el("p", { class: "hero-line", text: h.line }) : null,
     ]);
-    var fig = el("figure", { class: "hero-portrait" }, [
-      picture(h.portrait, "(min-width: 960px) 44vw, 100vw", true),
+    /* The opening film: every photo sits edge to edge on one strip (see setupFilm). */
+    var frames = (h.film || []).map(function (f, i) {
+      return el("div", { class: "film-frame" }, [picture(f, "(min-width: 960px) 44vw, 100vw", i === 0)]);
+    });
+    var fig = el("figure", { class: "hero-portrait", style: "--frames:" + frames.length }, [
+      el("div", { class: "film-track" }, frames),
     ]);
-    s.append(el("div", { class: "hero-grid" }, [copy, fig]));
-    s.append(el("a", { class: "scroll-cue", href: "#voices", "aria-label": window.t("scroll") }, [el("span")]));
+    s.append(el("div", { class: "hero-pin" }, [
+      el("div", { class: "hero-grid" }, [copy, fig]),
+      el("a", { class: "scroll-cue", href: "#voices", "aria-label": window.t("scroll") }, [el("span")]),
+    ]));
+    /* Extra scroll while the pin holds the opening still and the strip rolls (kept short on purpose). */
+    if (frames.length > 1) s.append(el("div", { class: "hero-film-space", "aria-hidden": "true" }));
   }
 
   function renderVoices() {
@@ -187,6 +196,14 @@
     var s = document.getElementById("arts");
     if (!s || !items.length) { if (s) s.hidden = true; return; }
     var list = el("ol", { class: "card-list" });
+    /* Compact text credits (no video), grouped like the CV. */
+    var credits = (a.credits || []).length ? el("div", { class: "credits" }, a.credits.map(function (g) {
+      var dl = el("dl", { class: "list" });
+      (g.rows || []).forEach(function (r) {
+        dl.append(el("div", {}, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]));
+      });
+      return el("div", { class: "list-block" }, [el("h3", { text: g.title }), dl]);
+    })) : null;
     items.forEach(function (it, i) {
       var meta = [it.year, it.network, it.role].filter(Boolean).join(" · ");
       list.append(el("li", { class: "card" }, [
@@ -212,7 +229,8 @@
         el("h2", { id: "arts-title", text: a.title }),
         a.lede ? el("p", { class: "lede", text: a.lede }) : null,
       ]),
-      list
+      list,
+      credits
     );
   }
 
@@ -256,7 +274,7 @@
       if (!st.value) return;
       var dd = el("dd", {}, [document.createTextNode(st.value)]);
       if (st.metric) dd.append(el("span", { class: "metric", text: st.metric }));
-      stats.append(el("div", { class: "stat" + (st.value.length > 18 ? " long" : "") }, [el("dt", { text: st.label }), dd]));
+      stats.append(el("div", { class: "stat" + (st.value.length > 24 ? " long" : "") }, [el("dt", { text: st.label }), dd]));
     });
     var lists = el("div", { class: "lists" });
     (p.lists || []).forEach(function (l) {
@@ -403,6 +421,28 @@
     } else { start(); }
   }
 
+  /* Opening film: the hero stays pinned for a short stretch (the .hero-film-space spacer) and the photo
+     strip rolls from right to left, edge to edge, as you scroll through it. */
+  function setupFilm() {
+    var hero = document.getElementById("top");
+    var track = hero && hero.querySelector(".film-track");
+    var space = hero && hero.querySelector(".hero-film-space");
+    var n = track ? track.children.length : 0;
+    if (n < 2 || !space) return;
+    if (REDUCED.matches) { hero.classList.add("is-static"); return; }
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var span = space.offsetHeight;
+      var p = span > 0 ? clamp(-hero.getBoundingClientRect().top / span, 0, 1) : 0;
+      track.style.transform = "translate3d(" + (-p * (n - 1) / n * 100).toFixed(3) + "%,0,0)";
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
   /* Television & radio and Arts & culture: ordinary, unpinned card lists. Each video plays muted
      while it is in view and pauses when it leaves; the sound button turns sound on for that card. */
   function setupCards(id) {
@@ -471,6 +511,7 @@
   setupHeader();
   setupVoices();
   setupReel();
+  setupFilm();
   setupCards("work");
   setupCards("arts");
   if (window.restoreScroll) window.restoreScroll();

@@ -155,11 +155,13 @@ p { margin: 0; }
 }
 
 /* ---------- hero ---------- */
-.hero {
-  min-height: 100svh;
+.hero { position: relative; }
+/* Opening film: .hero-pin holds the first screen still while .hero-film-space (a short spacer) scrolls past. */
+.hero-pin {
+  position: sticky; top: 0; box-sizing: border-box; min-height: 100svh;
   padding: calc(var(--header) + 2rem) var(--gutter) 3rem;
-  position: relative;
 }
+.hero-film-space { height: var(--film-extra, 50svh); }
 .hero-grid {
   display: grid;
   gap: 2.5rem;
@@ -180,7 +182,17 @@ p { margin: 0; }
 .hero-name + .hero-line { margin-top: 2.2rem; } /* no pronunciation line: room for the descender of the surname */
 .hero-line { margin-top: 1.1rem; font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--ink-2); }
 .hero-portrait { margin: 0; overflow: hidden; background: var(--bg-2); }
-.hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.film-track { display: flex; width: calc(var(--frames, 1) * 100%); height: 100%; will-change: transform; }
+.film-frame { flex: 0 0 calc(100% / var(--frames, 1)); height: 100%; }
+.film-frame picture { display: block; height: 100%; }
+.hero-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* Reduced motion: no pin; the strip is an ordinary swipeable row, one photo per swipe. */
+.hero.is-static .hero-pin { position: relative; min-height: 0; }
+.hero.is-static .hero-film-space { display: none; }
+.hero.is-static .hero-portrait { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hero.is-static .hero-portrait::-webkit-scrollbar { display: none; }
+.hero.is-static .film-track { transform: none !important; }
+.hero.is-static .film-frame { scroll-snap-align: start; }
 .scroll-cue {
   position: absolute; left: 50%; bottom: 1.4rem; width: 1px; height: 3rem; overflow: hidden;
 }
@@ -191,7 +203,7 @@ p { margin: 0; }
   .hero-portrait { height: calc(100svh - var(--header) - 5rem); align-self: stretch; }
 }
 @media (max-width: 959px) {
-  .hero { min-height: 0; padding-bottom: 1.5rem; }
+  .hero-pin { min-height: 0; padding-bottom: 1.5rem; }
   .hero-grid { min-height: 0; gap: 1.5rem; }
   .hero-copy { align-self: start; }
   .hero-portrait { order: -1; aspect-ratio: 4 / 5; max-height: 72svh; width: 100%; }
@@ -283,6 +295,12 @@ p { margin: 0; }
 .work { padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) clamp(1.5rem, 3.5vw, 2.5rem); }
 .arts { padding: clamp(1rem, 3vw, 2rem) var(--gutter) clamp(1.5rem, 3.5vw, 2.5rem); }
 .work .section-head h2, .arts .section-head h2 { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1; margin-top: 0.8rem; }
+/* Arts: the CV credits without video, a compact text block under the cards. */
+.credits { display: grid; gap: 1.6rem 1.4rem; margin-top: 2.6rem; }
+.credits .list { margin-top: 0.7rem; }
+.credits .list > div { grid-template-columns: 1fr; padding: 0.55rem 0; gap: 0.1rem; }
+.credits .list dt { font-size: 1.15rem; }
+.credits .list dd { font-size: 0.88rem; }
 .card-list { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 2.2rem; }
 .card { padding: 0; margin: 0; max-width: none; }
 .card-media { position: relative; aspect-ratio: 16 / 9; background: #000; }
@@ -305,6 +323,8 @@ p { margin: 0; }
   /* Television & radio and Arts & culture: heading and lede above, one column of cards under it,
      left-aligned. Width = the Reels row (4 x 15rem + 3 x 1.4rem), so the right edges line up at any desktop width. */
   .work .card-list, .arts .card-list { max-width: calc(4 * 15rem + 3 * 1.4rem); gap: 2.2rem; }
+  .arts .credits { max-width: calc(4 * 15rem + 3 * 1.4rem); grid-template-columns: 1fr 3fr; }
+  .arts .credits .list-block:last-child .list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
 }
 
 /* ---------- profile ---------- */
@@ -337,12 +357,12 @@ p { margin: 0; }
 .contact { text-align: center; padding-top: clamp(5.5rem, 14vw, 12rem); padding-bottom: clamp(5.5rem, 14vw, 12rem); }
 .contact-email {
   display: inline-block; margin-top: 1.6rem; font-family: var(--serif); font-weight: 300;
-  font-size: clamp(2rem, 7vw, 6rem); line-height: 1.05; text-decoration: none; letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 6.6vw, 6rem); line-height: 1.05; text-decoration: none; letter-spacing: -0.02em;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--ease);
   overflow-wrap: anywhere;
 }
 .contact-email:hover { background-size: 100% 1px; }
-.contact-agency { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
+.contact-agency { margin-top: 1rem; line-height: 1.35; font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
 .fine { margin-top: 1.4rem; font-size: 0.8rem; color: var(--muted); }
 .notice { margin: 3rem auto 0; max-width: 30rem; font-size: 0.62rem; line-height: 1.6; letter-spacing: 0.04em; color: var(--muted); opacity: 0.85; }
 

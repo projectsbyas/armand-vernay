@@ -10,9 +10,9 @@ The site is plain HTML, CSS, and JavaScript. There is no build step and no conta
 
 ## Edit the words
 
-Open [`js/content.js`](js/content.js). That file holds the name (and an optional pronunciation, empty for now), the six-language line, biography, particulars, credits, and contact details.
+Open [`js/content.js`](js/content.js). That file holds the name (and its pronunciation, shown on the English site only), the six-language line, biography, particulars, credits, and contact details.
 
-Write stressed syllables in CAPITALS. Leave `hero.pronunciation` empty (as it is now) to show no pronunciation line.
+Write stressed syllables in CAPITALS. `hero.pronunciation` is `ar-MAHND ver-NAY` in EN; the FR block sets it to `""` on purpose (FR merges over EN), so the French site shows no pronunciation line.
 
 Save, commit, and push to `main`. Refresh to preview.
 
@@ -26,13 +26,13 @@ The header has an `EN / FR` toggle (left of Contact on the main page and in the 
 
 ## Layout
 
-One page, in order: hero portrait → "six languages" line (scroll changes the language) → reel (plays muted when in view and docks to the right while the bio scrolls beside it; sound toggle) → Television & radio (a plain, unpinned list of cards; each clip plays muted while in view, with a sound button) → Arts & culture → Reels → Particulars → Contact.
+One page, in order: opening film (three photos on one strip that roll right to left over a short pin; `hero.film`) → "six languages" line (scroll changes the language) → reel (plays muted when in view and docks to the right while the bio scrolls beside it; sound toggle) → Television & radio (a plain, unpinned list of cards; each clip plays muted while in view, with a sound button) → Arts & culture → Reels → Particulars → Contact.
 
 Effects are plain JavaScript (IntersectionObserver + one scroll handler). With "reduce motion" switched on, nothing autoplays or moves and the reel shows normal controls.
 
 ## Photos
 
-`images/` holds WebP + JPG pairs at several widths (`armand-portrait-640/1040`, `armand-bookshop-480/858`). In `js/content.js` a photo is `{ img: "images/name", widths: [...], ratio: [4, 5], alt: "..." }`. To add a headshot, export 4:5 at those widths in both formats and point `hero.portrait` or `profile.photo` at it.
+`images/` holds WebP + JPG pairs at several widths (`armand-portrait-640/1040`, `armand-profile-640/1040`, `armand-bookshop-480/858`, `armand-face-480/858`). In `js/content.js` a photo is `{ img: "images/name", widths: [...], ratio: [4, 5], alt: "..." }`. To add a headshot, export 4:5 at those widths in both formats and add it to `hero.film` (with a `pos` object-position) or point `profile.photo` at it.
 
 ## Reel and clips
 

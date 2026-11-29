@@ -9,6 +9,7 @@
    EN / FR toggle in the header, or ?lang=fr. Their choice is remembered.
 
    Pronunciation (hero.pronunciation, optional): stressed syllables in CAPITALS; leave empty to show nothing.
+   It is shown on the English site only: FR sets it to "" explicitly (FR merges over EN).
    Images: images/ (WebP + JPG pairs; `img` is the base name, `widths` the sizes).
    Video:  media/  (H.264/AAC 720p MP4, -movflags +faststart, poster JPG alongside).
    Link-preview tags live in the <head> of index.html; keep them in step.
@@ -59,14 +60,34 @@ var EN = {
     firstName: "Armand",
     lastName: "Vergnet",
     eyebrow: "Actor · Linguist",
-    pronunciation: "",
+    pronunciation: "ar-MAHND ver-NAY",
     line: "Paris, Milan, Shanghai, Barcelona, New Orleans, Lisbon.",
-    portrait: {
-      img: "images/armand-portrait",
-      widths: [640, 1040],
-      ratio: [4, 5],
-      alt: "Armand Vergnet, seated at a white table in a black T-shirt, arms folded, in front of a reed fence.",
-    },
+    /* The opening film: these photos sit edge to edge on one strip and roll from right to left as you
+       scroll (see setupFilm in js/main.js). Add a photo by adding an item here (and its French alt in FR,
+       same position); `pos` is the CSS object-position that keeps his face in frame when the box is cropped. */
+    film: [
+      {
+        img: "images/armand-portrait",
+        widths: [640, 1040],
+        ratio: [4, 5],
+        pos: "50% 30%",
+        alt: "Armand Vergnet, seated at a white table in a black T-shirt, arms folded, in front of a reed fence.",
+      },
+      {
+        img: "images/armand-profile",
+        widths: [640, 1040],
+        ratio: [4, 5],
+        pos: "45% 30%",
+        alt: "Armand Vergnet indoors in profile, in a grey turtleneck, looking to the left.",
+      },
+      {
+        img: "images/armand-bookshop",
+        widths: [480, 858],
+        ratio: [4, 5],
+        pos: "50% 30%",
+        alt: "Armand Vergnet in a dark jacket, in front of a red and orange bookshop shelf.",
+      },
+    ],
   },
 
   /* The signature motif: one line, six languages. Scroll moves through them. */
@@ -74,8 +95,8 @@ var EN = {
     kicker: "Six languages",
     items: [
       { lang: "fr", dir: "ltr", name: "Français", level: "Native", text: "Je m’appelle Armand." },
-      { lang: "en", dir: "ltr", name: "English", level: "Native", text: "My name is Armand." },
-      { lang: "fa", dir: "rtl", name: "فارسی · Persian", level: "Native", text: "اسم من آرماند است." },
+      { lang: "en", dir: "ltr", name: "English", level: "Professional", text: "My name is Armand." },
+      { lang: "fa", dir: "rtl", name: "فارسی · Persian", level: "Professional", text: "اسم من آرماند است." },
       { lang: "es", dir: "ltr", name: "Español", level: "Professional", text: "Me llamo Armand." },
       { lang: "zh", dir: "ltr", name: "中文 · Mandarin", level: "Professional", text: "我叫阿尔芒。" },
       { lang: "it", dir: "ltr", name: "Italiano", level: "Elementary", text: "Mi chiamo Armand." },
@@ -89,7 +110,7 @@ var EN = {
     caption: "Highlights · French television, 2023–2025",
     /* Short paragraphs that scroll beside the docked reel. */
     copy: [
-      "Armand Vergnet is an actor and linguist, native in French, English and Persian and professional in Spanish and Mandarin. Years spent living and working in six cities give him an easy international range.",
+      "Armand Vergnet is an actor and linguist, half French and half Iranian, native in French and professional in English, Persian, Spanish and Mandarin. Years spent living and working in six cities give him an easy international range.",
       "He trained in filmmaking at ECIB – Escola de Cinema de Barcelona, writing and directing his own short and acting in his classmates’. He also studies phonetics and phonology at the Université de Rouen.",
       "French audiences have seen him as a contestant on Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible and RTL’s Quitte ou double: quick, warm and at ease in front of an audience.",
     ],
@@ -160,11 +181,11 @@ var EN = {
     ],
   },
 
-  /* Arts & culture: film, exhibition and stage appearances, newest first. Credits come only from
-     (a) the Sens-Fiction project page (https://sens-fiction.org/sapiens-tells-us/) for Sapiens, and
-     (b) the on-screen title cards of the 2023 demo reel for Les Dieux (2021), Digitilis (2020) and
-     Art (Yasmina Reza) (2019), plus the user's statement that he made and acted in Les Dieux.
-     Nothing else (no director/theatre/character names) is claimed. Each item needs src + poster. */
+  /* Arts & culture: film, exhibition and stage work, newest first. Sources: the CV (roles, directors,
+     the credits below and the two schools in Profile); the on-screen title cards of the 2023 demo reel for
+     the years of Digitilis (2020) and Art (2019), which differ from the CV's 2021 for Digitilis; and the
+     Sens-Fiction page (https://sens-fiction.org/sapiens-tells-us/) for Sapiens (2020). Items with `src` get a
+     video card; `credits` are compact text rows (no video) grouped like the CV. Add only what a source says. */
   arts: {
     kicker: "Arts & culture",
     title: "Appearances",
@@ -173,7 +194,7 @@ var EN = {
         title: "Les Dieux",
         year: "2021",
         role: "Actor",
-        detail: "Film he made and acted in",
+        detail: "Role of Oscar · by Loan Robin",
         src: "media/les-dieux-2021.mp4",
         poster: "media/les-dieux-2021.jpg",
       },
@@ -181,7 +202,7 @@ var EN = {
         title: "Digitilis",
         year: "2020",
         role: "Actor",
-        detail: "Short film",
+        detail: "Role of Tom · by Mario Valot",
         src: "media/digitilis-2020.mp4",
         poster: "media/digitilis-2020.jpg",
       },
@@ -202,16 +223,33 @@ var EN = {
         poster: "media/art-yasmina-reza-2019.jpg",
       },
     ],
+    credits: [
+      {
+        title: "Short films",
+        rows: [
+          ["The bag", "2019 · by Clara Mannel"],
+        ],
+      },
+      {
+        title: "Theatre",
+        rows: [
+          ["Tigers be still", "2020 · Play, in English · by Kim Rosenstock"],
+          ["Wild Geese", "2020 · Play, in English · by Mary Oliver"],
+          ["Réclamation", "2018 · Play · by Jean-Michel Ribes"],
+          ["On purge bébé", "2018 · Play · by Georges Feydeau"],
+        ],
+      },
+    ],
   },
 
   profile: {
     kicker: "Profile",
     title: "Particulars",
     photo: {
-      img: "images/armand-bookshop",
+      img: "images/armand-face",
       widths: [480, 858],
       ratio: [4, 5],
-      alt: "Armand Vergnet in a dark jacket, in front of a red bookshop shelf.",
+      alt: "Armand Vergnet indoors, in a black T-shirt, looking straight at the camera.",
     },
     /* Every measurement shows metric first, then imperial. Eyes and base city to come. */
     stats: [
@@ -222,7 +260,6 @@ var EN = {
       { label: "Playing age", value: "18–38" },
       { label: "Based in", value: "Lisbon, Portugal" },
       { label: "Work", value: "EU citizen · open to travel and relocation" },
-      { label: "Languages", value: "French, English, Persian (native) · Spanish, Mandarin (professional, HSK 3) · Italian (elementary)" },
     ],
     lists: [
       {
@@ -230,6 +267,8 @@ var EN = {
         rows: [
           ["ECIB – Escola de Cinema de Barcelona", "Filmmaking programme, 2023–24. Production, screenwriting, directing, cinematography, sound; taught in Spanish."],
           ["Université de Rouen", "Licence in Language Sciences: phonetics and phonology, 2025–26."],
+          ["Ecole de théâtre de Paris", "Paris, France, 2018–2020"],
+          ["Cours Jennifer Mercein", "New Orleans, USA, 2019"],
         ],
       },
       {
@@ -242,11 +281,10 @@ var EN = {
       {
         title: "Skills",
         rows: [
-          ["Sport", "Athletic; plays football (soccer)."],
+          ["Sport", "Athletic; plays football (soccer); calisthenics."],
           ["Work eligibility", "Open to international work; management handles visas and permits as needed."],
           ["Driving", "Full driving licence."],
           ["French", "Certificat Voltaire, expert level (963/1000)."],
-          ["Luxury & fashion", "Sales at Dior; fashion-show events."],
           ["On-camera content", "Creates social video content."],
         ],
       },
@@ -269,11 +307,10 @@ var EN = {
   contact: {
     kicker: "Contact",
     title: "Representation",
-    agency: "",
-    email: "booking@example.com",
+    email: "Anthony@armandvergnet.com",
     subject: "Inquiry — Armand Vergnet",
-    note: "Placeholder address until booking is set up.",
-    notice: "Due to the volume of enquiries received, please note that Armand is not available for sperm donation. Requests of this nature will not receive a response.",
+    agency: "Please contact my manager for any inquiries.",
+    notice: "",
     socials: [],
   },
 };
@@ -321,16 +358,21 @@ var FR = {
 
   hero: {
     eyebrow: "Acteur · Linguiste",
+    pronunciation: "", /* EN only: FR merges over EN, so it must be cleared here */
     line: "Paris, Milan, Shanghai, Barcelone, La Nouvelle-Orléans, Lisbonne.",
-    portrait: { alt: "Armand Vergnet, assis à une table blanche, en T-shirt noir, les bras croisés, devant une palissade de roseaux." },
+    film: [
+      { alt: "Armand Vergnet, assis à une table blanche, en T-shirt noir, les bras croisés, devant une palissade de roseaux." },
+      { alt: "Armand Vergnet de profil, en intérieur, en col roulé gris, le regard tourné vers la gauche." },
+      { alt: "Armand Vergnet en veste sombre, devant une étagère de librairie rouge et orange." },
+    ],
   },
 
   voices: {
     kicker: "Six langues",
     items: [
       { level: "Langue maternelle" },
-      { level: "Langue maternelle" },
-      { name: "فارسی · Persan", level: "Langue maternelle" },
+      { level: "Niveau professionnel" },
+      { name: "فارسی · Persan", level: "Niveau professionnel" },
       { level: "Niveau professionnel" },
       { level: "Niveau professionnel" },
       { level: "Notions" },
@@ -341,7 +383,7 @@ var FR = {
     title: "Devant la caméra",
     caption: "Extraits · télévision française, 2023–2025",
     copy: [
-      "Armand Vergnet est acteur et linguiste : le français, l’anglais et le persan sont ses langues maternelles, l’espagnol et le mandarin ses langues de travail. Des années passées à vivre et à travailler dans six villes lui donnent une aisance internationale naturelle.",
+      "Armand Vergnet est acteur et linguiste, mi-français, mi-iranien : le français est sa langue maternelle, l’anglais, le persan, l’espagnol et le mandarin ses langues de travail. Des années passées à vivre et à travailler dans six villes lui donnent une aisance internationale naturelle.",
       "Il s’est formé au cinéma à l’ECIB – Escola de Cinema de Barcelona, où il a écrit et réalisé son propre court métrage et joué dans ceux de ses camarades. Il étudie aussi la phonétique et la phonologie à l’Université de Rouen.",
       "Le public français l’a vu candidat dans Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible et Quitte ou double sur RTL : vif, chaleureux et à l’aise devant un public.",
     ],
@@ -376,8 +418,8 @@ var FR = {
     kicker: "Arts et culture",
     title: "Apparitions",
     items: [
-      { title: "Les Dieux", role: "Acteur", detail: "Film qu’il a fait et dans lequel il joue" },
-      { title: "Digitilis", role: "Acteur", detail: "Court métrage" },
+      { title: "Les Dieux", role: "Acteur", detail: "Rôle d’Oscar · de Loan Robin" },
+      { title: "Digitilis", role: "Acteur", detail: "Rôle de Tom · de Mario Valot" },
       {
         title: "Sapiens se la raconte",
         role: "Acteur",
@@ -385,12 +427,29 @@ var FR = {
       },
       { title: "Art (Yasmina Reza)", role: "Acteur", detail: "Pièce de théâtre" },
     ],
+    credits: [
+      {
+        title: "Courts métrages",
+        rows: [
+          ["The bag", "2019 · de Clara Mannel"],
+        ],
+      },
+      {
+        title: "Théâtre",
+        rows: [
+          ["Tigers be still", "2020 · Pièce de théâtre, en anglais · de Kim Rosenstock"],
+          ["Wild Geese", "2020 · Pièce de théâtre, en anglais · de Mary Oliver"],
+          ["Réclamation", "2018 · Pièce de théâtre · de Jean-Michel Ribes"],
+          ["On purge bébé", "2018 · Pièce de théâtre · de Georges Feydeau"],
+        ],
+      },
+    ],
   },
 
   profile: {
     kicker: "Profil",
     title: "Fiche artiste",
-    photo: { alt: "Armand Vergnet en veste sombre, devant une étagère de librairie rouge." },
+    photo: { alt: "Armand Vergnet en intérieur, en T-shirt noir, regardant droit vers l’objectif." },
     stats: [
       { label: "Taille" },
       { label: "Poids" },
@@ -399,7 +458,6 @@ var FR = {
       { label: "Âge de jeu", value: "18–38 ans" },
       { label: "Basé à", value: "Lisbonne, Portugal" },
       { label: "Travail", value: "Citoyen de l’UE · disponible pour voyager et déménager" },
-      { label: "Langues", value: "Français, anglais, persan (langues maternelles) · espagnol, mandarin (professionnel, HSK 3) · italien (notions)" },
     ],
     lists: [
       {
@@ -407,6 +465,8 @@ var FR = {
         rows: [
           ["ECIB – Escola de Cinema de Barcelona", "Formation en cinéma, 2023–24 : production, scénario, réalisation, image et son, enseignée en espagnol."],
           ["Université de Rouen", "Licence de sciences du langage : phonétique et phonologie, 2025–26."],
+          ["Ecole de théâtre de Paris", "Paris, France, 2018–2020"],
+          ["Cours Jennifer Mercein", "La Nouvelle-Orléans, USA, 2019"],
         ],
       },
       {
@@ -419,11 +479,10 @@ var FR = {
       {
         title: "Compétences",
         rows: [
-          ["Sport", "Sportif ; joue au football."],
+          ["Sport", "Sportif ; joue au football ; callisthénie."],
           ["Autorisation de travail", "Ouvert aux projets à l’international ; son management se charge des visas et permis si besoin."],
           ["Permis de conduire", "Permis de conduire complet."],
           ["Français", "Certificat Voltaire, niveau expert (963/1000)."],
-          ["Luxe et mode", "Vente chez Dior ; événements liés aux défilés de mode."],
           ["Contenu face caméra", "Crée des vidéos pour les réseaux sociaux."],
         ],
       },
@@ -446,8 +505,8 @@ var FR = {
     kicker: "Contact",
     title: "Représentation",
     subject: "Demande — Armand Vergnet",
-    note: "Adresse provisoire, en attendant la mise en place des réservations.",
-    notice: "En raison du nombre important de demandes reçues, nous précisons qu’Armand n’est pas disponible pour le don de sperme. Les demandes de cette nature ne recevront pas de réponse.",
+    agency: "Pour toute demande, merci de contacter mon manager.",
+    notice: "",
   },
 };
 
