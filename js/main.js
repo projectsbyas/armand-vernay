@@ -63,6 +63,7 @@
   /* ---------- render ---------- */
   function renderNav() {
     var nav = document.getElementById("nav");
+    if (window.langToggle) nav.append(window.langToggle());
     (data.nav || []).forEach(function (item) {
       if (/^#[\w-]+$/.test(item.href)) nav.append(el("a", { href: item.href, text: item.label }));
     });
@@ -84,7 +85,7 @@
       picture(h.portrait, "(min-width: 960px) 44vw, 100vw", true),
     ]);
     s.append(el("div", { class: "hero-grid" }, [copy, fig]));
-    s.append(el("a", { class: "scroll-cue", href: "#voices", "aria-label": "Scroll" }, [el("span")]));
+    s.append(el("a", { class: "scroll-cue", href: "#voices", "aria-label": window.t("scroll") }, [el("span")]));
   }
 
   function renderVoices() {
@@ -123,7 +124,7 @@
     });
     video.muted = true;
     var sound = el("button", { class: "sound", type: "button", "aria-pressed": "false" }, [
-      el("span", { class: "sound-label", text: "Sound off" }),
+      el("span", { class: "sound-label", text: window.t("soundOff") }),
     ]);
     var stage = el("div", { class: "reel-stage" }, [
       video,
@@ -148,9 +149,9 @@
       var media;
       if (it.audio) {
         media = el("div", { class: "card-media card-radio" }, [
-          el("span", { text: "Radio" }),
-          el("strong", { text: it.network || "Radio" }),
-          el("audio", { controls: true, preload: "none", src: safe(it.audio), "aria-label": it.title + " (audio)" }),
+          el("span", { text: window.t("radio") }),
+          el("strong", { text: it.network || window.t("radio") }),
+          el("audio", { controls: true, preload: "none", src: safe(it.audio), "aria-label": it.title + " (" + window.t("audio") + ")" }),
         ]);
       } else {
         media = el("div", { class: "card-media" }, [
@@ -159,7 +160,7 @@
             poster: safe(it.poster) || null, "data-src": safe(it.src), width: 1280, height: 720,
             "aria-label": it.title,
           }),
-          el("button", { class: "card-sound", type: "button", "aria-pressed": "false", "aria-label": "Toggle sound for " + it.title, text: "Sound off" }),
+          el("button", { class: "card-sound", type: "button", "aria-pressed": "false", "aria-label": window.t("soundFor") + it.title, text: window.t("soundOff") }),
         ]);
       }
       track.append(el("li", { class: "card" }, [
@@ -189,7 +190,7 @@
     if (!s || !items.length) { if (s) s.hidden = true; return; }
     var list = el("ol", { class: "reels-row" });
     items.forEach(function (it, i) {
-      var label = (it.caption ? it.caption + ". " : "") + "Open reel " + (i + 1);
+      var label = (it.caption ? it.caption + ". " : "") + window.t("openReel") + " " + (i + 1);
       list.append(el("li", {}, [
         el("a", { class: "reel-card", href: "reels.html#" + (i + 1), "aria-label": label }, [
           el("span", { class: "reel-thumb" }, [
@@ -210,7 +211,7 @@
         r.lede ? el("p", { class: "lede", text: r.lede }) : null,
       ]),
       list,
-      el("a", { class: "reels-open", href: "reels.html#1", text: "Open Reels" })
+      el("a", { class: "reels-open", href: "reels.html#1", text: window.t("openReels") })
     );
   }
 
@@ -260,8 +261,8 @@
     var h = data.hero || {};
     var f = document.getElementById("footer");
     f.append(el("p", { text: "© " + new Date().getFullYear() + " " + h.firstName + " " + h.lastName }));
-    if (h.legalName) f.append(el("p", { text: "Legal name " + h.legalName }));
-    f.append(el("a", { href: "#top", text: "Top" }));
+    if (h.legalName) f.append(el("p", { text: window.t("legalName") + " " + h.legalName }));
+    f.append(el("a", { href: "#top", text: window.t("top") }));
   }
 
   /* ---------- behaviour ---------- */
@@ -291,7 +292,7 @@
     btn.addEventListener("click", function () {
       video.muted = !video.muted;
       btn.setAttribute("aria-pressed", String(!video.muted));
-      label.textContent = video.muted ? "Sound off" : "Sound on";
+      label.textContent = video.muted ? window.t("soundOff") : window.t("soundOn");
       if (!video.muted && video.paused) { userPaused = false; video.play().catch(function () {}); }
     });
     video.addEventListener("click", function () {
@@ -388,7 +389,7 @@
       if (btn && v) btn.addEventListener("click", function () {
         v.muted = !v.muted;
         btn.setAttribute("aria-pressed", String(!v.muted));
-        btn.textContent = v.muted ? "Sound off" : "Sound on";
+        btn.textContent = v.muted ? window.t("soundOff") : window.t("soundOn");
         if (!v.muted) { attach(v); v.play().catch(function () {}); }
       });
     });
@@ -430,7 +431,12 @@
       var first = cards[0], last = cards[n - 1];
       var c0 = first.offsetTop + first.offsetHeight / 2;
       var c1 = last.offsetTop + last.offsetHeight / 2;
-      var y = sh / 2 - c0 - p * (c1 - c0);
+      /* The last card comes to rest low in the stage (not the middle), so the pin
+         releases with no empty half-screen beneath it. */
+      var endC = sh - 28 - last.offsetHeight / 2;
+      endC = Math.max(endC, sh / 2);
+      var y0 = sh / 2 - c0, y1 = endC - c1;
+      var y = y0 + p * (y1 - y0);
       track.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
       /* Nearest card to the middle is the active one (only while the section is on screen). */
       if (r.bottom > 0 && r.top < vh) {
@@ -464,6 +470,7 @@
     f();
   }
 
+  document.getElementById("voices").setAttribute("aria-label", (data.voices || {}).kicker || "");
   renderNav();
   renderHero();
   renderVoices();
@@ -478,4 +485,5 @@
   setupVoices();
   setupReel();
   setupWork();
+  if (window.restoreScroll) window.restoreScroll();
 })();

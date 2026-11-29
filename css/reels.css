@@ -11,6 +11,9 @@ body.viewer ::selection { background: var(--bg); color: var(--ink); }
   pointer-events: auto; color: var(--bg); text-decoration: none; font-size: 0.7rem; font-weight: 400;
   letter-spacing: 0.26em; text-transform: uppercase; padding: 0.7rem 0.2rem;
 }
+.rv-right { display: flex; align-items: center; gap: clamp(0.9rem, 2.6vw, 1.8rem); }
+.rv-right .lang, .rv-right .lang-btn, .rv-right .lang-btn:hover, .rv-right .lang-btn[aria-pressed="true"] { color: rgba(245, 242, 236, 0.55); pointer-events: auto; }
+.rv-right .lang-btn:hover, .rv-right .lang-btn[aria-pressed="true"] { color: var(--bg); }
 .rv-contact { border-bottom: 1px solid rgba(245, 242, 236, 0.6); padding: 0.5rem 0; }
 .rv-back:hover, .rv-contact:hover { opacity: 0.75; }
 .rv-feed {

@@ -30,7 +30,7 @@
   back.addEventListener("click", goBack);
 
   if (!items.length) {
-    feed.append(el("p", { class: "rv-noscript", text: "No reels yet." }));
+    feed.append(el("p", { class: "rv-noscript", text: window.t("noReels") }));
     return;
   }
 
@@ -38,14 +38,14 @@
     var video = el("video", {
       class: "rv-video", loop: true, playsinline: true, muted: true, preload: "none",
       poster: it.poster || null, "data-src": it.src, width: 576, height: 1024,
-      "aria-label": it.caption || "Reel " + (i + 1),
+      "aria-label": it.caption || window.t("reelOf", { n: i + 1, m: items.length }),
     });
     video.muted = true;
     video.setAttribute("webkit-playsinline", "");
     var bar = el("i");
-    var tap = el("button", { class: "rv-tap", type: "button", "aria-label": "Play or pause" });
-    var sound = el("button", { class: "rv-sound", type: "button", "aria-pressed": "false", text: "Sound off" });
-    var item = el("section", { class: "rv-item", "data-i": i, "aria-label": "Reel " + (i + 1) + " of " + items.length }, [
+    var tap = el("button", { class: "rv-tap", type: "button", "aria-label": window.t("playPause") });
+    var sound = el("button", { class: "rv-sound", type: "button", "aria-pressed": "false", text: window.t("soundOff") });
+    var item = el("section", { class: "rv-item", "data-i": i, "aria-label": window.t("reelOf", { n: i + 1, m: items.length }) }, [
       el("div", { class: "rv-frame" }, [
         video, tap, el("div", { class: "rv-shade" }), el("span", { class: "rv-paused", "aria-hidden": "true" }),
         el("div", { class: "rv-meta" }, [
@@ -77,7 +77,7 @@
     nodes.forEach(function (n) {
       n.video.muted = m;
       n.sound.setAttribute("aria-pressed", String(!m));
-      n.sound.textContent = m ? "Sound off" : "Sound on";
+      n.sound.textContent = m ? window.t("soundOff") : window.t("soundOn");
     });
     if (current > -1 && nodes[current].video.paused && !REDUCED) play(current);
   }
@@ -118,12 +118,12 @@
   }
 
   /* Desktop controls */
-  var prev = el("button", { type: "button", "aria-label": "Previous reel", text: "↑" });
-  var next = el("button", { type: "button", "aria-label": "Next reel", text: "↓" });
+  var prev = el("button", { type: "button", "aria-label": window.t("prevReel"), text: "↑" });
+  var next = el("button", { type: "button", "aria-label": window.t("nextReel"), text: "↓" });
   prev.addEventListener("click", function () { go(current - 1); });
   next.addEventListener("click", function () { go(current + 1); });
   document.body.append(el("div", { class: "rv-nav" }, [prev, next]));
-  document.body.append(el("p", { class: "rv-keys", text: "↑ ↓ browse · M sound · Esc back" }));
+  document.body.append(el("p", { class: "rv-keys", text: window.t("keys") }));
   document.addEventListener("keydown", function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === "j") { e.preventDefault(); go(current + 1); }

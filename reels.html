@@ -17,11 +17,13 @@
   <body class="viewer">
     <header class="rv-bar">
       <a class="rv-back" id="rv-back" href="index.html"><span aria-hidden="true">←</span> Armand Vernay</a>
-      <a class="rv-contact" href="index.html#contact">Contact</a>
+      <div class="rv-right" id="rv-right"><a class="rv-contact" href="index.html#contact">Contact</a></div>
     </header>
     <main class="rv-feed" id="rv-feed" aria-label="Reels"></main>
     <noscript><p class="rv-noscript">Reels need JavaScript. <a href="index.html">Back to the site</a>.</p></noscript>
     <script src="js/content.js"></script>
+    <script src="js/i18n.js"></script>
+    <script>var r = document.getElementById("rv-right"); if (window.langToggle) r.insertBefore(window.langToggle(), r.firstChild);</script>
     <script src="js/reels.js"></script>
   </body>
 </html>

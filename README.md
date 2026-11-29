@@ -16,6 +16,10 @@ Write stressed syllables in CAPITALS: `ar-MAHND ver-NAY`.
 
 Save, commit, and push to `main`. Refresh to preview.
 
+## English and French
+
+The header has an `EN / FR` toggle (left of Contact on the main page and in the Reels viewer). English is the default; the choice is remembered in the browser, and `?lang=fr` / `?lang=en` in the URL forces one. `js/content.js` holds two blocks: `EN` (all content, plus file paths, numbers and the email) and `FR` (French text only, laid over EN by key and by position in lists). `js/i18n.js` does the merge and also sets `<html lang>`, the page title and the description. When you add or change an item in `EN`, add its French text at the same position in `FR`. The scrolling "My name is Armand" lines stay as they are in both languages. Note: the static link-preview tags in `index.html` stay English (crawlers do not run scripts).
+
 ## Layout
 
 One page, in order: hero portrait → "six languages" line (scroll changes the language) → reel (plays muted when in view and docks to the right while the bio scrolls beside it; sound toggle) → On screen credits (the credit in the middle of the screen drives a sticky preview; inline players on phones) → Particulars → Contact.
@@ -44,7 +48,7 @@ To add a reel:
 1. Encode it vertical, H.264/AAC, 576×1024, faststart, ideally under ~8 MB:
    `ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 30 -maxrate 600k -bufsize 1200k -vf "scale=576:1024,format=yuv420p" -c:a aac -b:a 64k -ac 1 -movflags +faststart media/reels/reel-5.mp4`
 2. Save a poster: `ffmpeg -ss 5 -i media/reels/reel-5.mp4 -frames:v 1 -q:v 8 media/reels/reel-5.jpg`
-3. Add `{ src, poster, caption }` to `reels.items` in `js/content.js` (leave `caption` empty if there is nothing obvious to say). The main-page row and the viewer both update.
+3. Add `{ src, poster, caption }` to `reels.items` in `EN` in `js/content.js`, and `{ caption }` at the same position in `FR` (leave `caption` empty if there is nothing obvious to say). The main-page row and the viewer both update.
 
 ## Link previews
 

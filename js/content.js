@@ -2,18 +2,48 @@
    ARMAND VERNAY — SITE CONTENT
    Edit this file to change what the page says. Save, commit, push. No build.
 
+   Two languages: `EN` is the full English content (and holds everything that is not
+   text: file paths, numbers, email). `FR` only holds the French text; js/i18n.js
+   merges it over EN by key and by position in lists. When you add an item to a list
+   in EN, add its French text at the same position in FR. Visitors switch with the
+   EN / FR toggle in the header, or ?lang=fr. Their choice is remembered.
+
    Pronunciation: stressed syllables in CAPITALS (ar-MAHND ver-NAY).
    Images: images/ (WebP + JPG pairs; `img` is the base name, `widths` the sizes).
    Video:  media/  (H.264/AAC 720p MP4, -movflags +faststart, poster JPG alongside).
    Link-preview tags live in the <head> of index.html; keep them in step.
    ========================================================================== */
 
-window.PORTFOLIO = {
+var EN = {
   meta: {
     title: "Armand Vernay — Actor",
     description:
       "Armand Vernay (Armand Vergnet), actor and linguist. French, English and Persian, with Spanish, Mandarin and Italian. Reel, credits, particulars, contact.",
     siteUrl: "https://projectsbyas.github.io/armand-vernay/",
+    reelsTitle: "Reels — Armand Vernay",
+    reelsDescription: "Short vertical videos by actor and linguist Armand Vernay.",
+  },
+
+  /* Small interface strings. */
+  ui: {
+    skip: "Skip to content",
+    scroll: "Scroll",
+    soundOff: "Sound off",
+    soundOn: "Sound on",
+    soundFor: "Toggle sound for",
+    radio: "Radio",
+    audio: "audio",
+    legalName: "Legal name",
+    top: "Top",
+    openReels: "Open Reels",
+    openReel: "Open reel",
+    playPause: "Play or pause",
+    reelOf: "Reel {n} of {m}",
+    prevReel: "Previous reel",
+    nextReel: "Next reel",
+    keys: "↑ ↓ browse · M sound · Esc back",
+    noReels: "No reels yet.",
+    langLabel: "Language",
   },
 
   nav: [
@@ -120,7 +150,7 @@ window.PORTFOLIO = {
     title: "Reels",
     lede: "Short vertical videos. Tap one to watch.",
     items: [
-      { src: "media/reels/reel-1.mp4", poster: "media/reels/reel-1.jpg", caption: "Year by year, 2016–2026" },
+      { src: "media/reels/reel-1.mp4", poster: "media/reels/reel-1.jpg", caption: "Social media" },
       { src: "media/reels/reel-2.mp4", poster: "media/reels/reel-2.jpg", caption: "Magnolias For Ever, en chinois" },
       { src: "media/reels/reel-3.mp4", poster: "media/reels/reel-3.jpg", caption: "Mandarin on the street" },
       { src: "media/reels/reel-4.mp4", poster: "media/reels/reel-4.jpg", caption: "Lisbonne ASMR · 11 novembre" },
@@ -187,3 +217,144 @@ window.PORTFOLIO = {
     socials: [],
   },
 };
+
+/* ---------------------------------------------------------------------------
+   FRENCH. Text only; paths and numbers come from EN. Lists line up by position.
+   Show titles stay in French. */
+var FR = {
+  meta: {
+    title: "Armand Vernay — Acteur",
+    description:
+      "Armand Vernay (Armand Vergnet), acteur et linguiste. Français, anglais et persan, avec l’espagnol, le mandarin et l’italien. Extraits, parcours, fiche artiste, contact.",
+    reelsTitle: "Reels — Armand Vernay",
+    reelsDescription: "De courtes vidéos verticales de l’acteur et linguiste Armand Vernay.",
+  },
+
+  ui: {
+    skip: "Aller au contenu",
+    scroll: "Défiler",
+    soundOff: "Son coupé",
+    soundOn: "Son activé",
+    soundFor: "Activer ou couper le son : ",
+    radio: "Radio",
+    audio: "audio",
+    legalName: "Nom à l’état civil",
+    top: "Haut de page",
+    openReels: "Ouvrir les Reels",
+    openReel: "Ouvrir le reel",
+    playPause: "Lecture ou pause",
+    reelOf: "Reel {n} sur {m}",
+    prevReel: "Reel précédent",
+    nextReel: "Reel suivant",
+    keys: "↑ ↓ parcourir · M son · Échap retour",
+    noReels: "Aucun reel pour l’instant.",
+    langLabel: "Langue",
+  },
+
+  hero: {
+    eyebrow: "Acteur · Linguiste",
+    line: "Paris, Milan, Shanghai, Barcelone, Dubaï, Lisbonne.",
+    portrait: { alt: "Armand Vernay, assis à une table blanche, en T-shirt noir, les bras croisés, devant une palissade de roseaux." },
+  },
+
+  voices: {
+    kicker: "Six langues",
+    items: [
+      { level: "Langue maternelle" },
+      { level: "Langue maternelle" },
+      { name: "فارسی · Persan", level: "Langue maternelle" },
+      { level: "Niveau professionnel" },
+      { level: "Niveau professionnel" },
+      { level: "Notions" },
+    ],
+  },
+
+  reel: {
+    kicker: "Reel",
+    title: "Devant la caméra",
+    caption: "Extraits · télévision française, 2023–2025",
+    copy: [
+      "Armand Vernay est acteur et linguiste : le français, l’anglais et le persan sont ses langues maternelles, l’espagnol et le mandarin ses langues de travail. Des années passées à vivre et à travailler dans six villes lui donnent une aisance internationale naturelle.",
+      "Il s’est formé au cinéma à l’ECIB – Escola de Cinema de Barcelona, où il a écrit et réalisé son propre court métrage et joué dans ceux de ses camarades. Il étudie aussi la phonétique et la phonologie à l’Université de Rouen.",
+      "Le public français l’a vu candidat dans Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible et Quitte ou double sur RTL : vif, chaleureux et à l’aise devant un public.",
+    ],
+  },
+
+  work: {
+    kicker: "À l’écran",
+    title: "Télévision & radio",
+    lede: "Participations en tant que candidat.",
+    items: [
+      { role: "Candidat", detail: "Édition Téléthon · 5 décembre 2025" },
+      { role: "Candidat", detail: "Radio, avec Alex Vizorek · 14–15 octobre 2025" },
+      { role: "Candidat", detail: "8 juillet 2024" },
+      { role: "Candidat", detail: "26 juillet 2023" },
+      { role: "Candidat", detail: "Le duel final" },
+    ],
+  },
+
+  reels: {
+    kicker: "Reels",
+    title: "Reels",
+    lede: "De courtes vidéos verticales. Touchez-en une pour la regarder.",
+    items: [
+      { caption: "Réseaux sociaux" },
+      { caption: "Magnolias For Ever, en chinois" },
+      { caption: "Du mandarin dans la rue" },
+      { caption: "Lisbonne ASMR · 11 novembre" },
+    ],
+  },
+
+  profile: {
+    kicker: "Profil",
+    title: "Fiche artiste",
+    photo: { alt: "Armand Vernay en veste sombre, devant une étagère de librairie rouge." },
+    stats: [
+      { label: "Taille" },
+      { label: "Poids" },
+      { label: "Cheveux", value: "Bouclés, châtain foncé" },
+      { label: "Yeux", value: "Verts" },
+      { label: "Âge de jeu", value: "18–38 ans" },
+      { label: "Basé à", value: "Lisbonne, Portugal" },
+      { label: "Travail", value: "Citoyen de l’UE · disponible pour voyager et déménager" },
+      { label: "Langues", value: "Français, anglais, persan (langues maternelles) · espagnol, mandarin (professionnel) · italien (notions)" },
+    ],
+    lists: [
+      {
+        title: "Formation",
+        rows: [
+          ["ECIB – Escola de Cinema de Barcelona", "Formation en cinéma, 2023–24 : production, scénario, réalisation, image et son, enseignée en espagnol."],
+          ["Université de Rouen", "Licence de sciences du langage : phonétique et phonologie, 2025–26."],
+        ],
+      },
+      {
+        title: "Court métrage",
+        rows: [
+          ["Court métrage personnel, ECIB", "Scénariste et réalisateur, 2023–24."],
+          ["Courts métrages d’étudiants, ECIB", "Acteur, 2023–24."],
+        ],
+      },
+      {
+        title: "Compétences",
+        rows: [
+          ["Langues", "Six langues. Mandarin HSK 3, pratiqué au quotidien dans la vente de luxe."],
+          ["Sport", "Sportif ; joue au football."],
+          ["Autorisation de travail", "Citoyen de l’UE, autorisé à travailler dans toute l’Union ; ouvert aux projets à l’international, son management se chargeant des visas et permis si besoin."],
+          ["Permis de conduire", "Permis de conduire complet."],
+          ["Français", "Certificat Voltaire, niveau expert (963/1000)."],
+          ["Luxe et mode", "Vente chez Dior ; événements liés aux défilés de mode."],
+          ["Contenu face caméra", "Crée des vidéos pour les réseaux sociaux."],
+        ],
+      },
+    ],
+  },
+
+  contact: {
+    kicker: "Contact",
+    title: "Représentation",
+    subject: "Demande — Armand Vernay",
+    note: "Adresse provisoire, en attendant la mise en place des réservations.",
+  },
+};
+
+window.CONTENT = { en: EN, fr: FR };
