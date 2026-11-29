@@ -36,7 +36,7 @@ Effects are plain JavaScript (IntersectionObserver + one scroll handler). With "
 
 ## Reel and clips
 
-Video lives in `media/` as self-hosted MP4 (H.264/AAC, 720p, `+faststart`, each under ~15 MB) with a poster JPG of the same name.
+Video lives in `media/` as self-hosted MP4 (H.264/AAC, 720p, `+faststart`, each under ~25 MB) with a poster JPG of the same name.
 
 - `reel.src` / `reel.poster`: the highlight reel.
 - `work.items`: one credit per show (`title`, `year`, `network`, `role`, `detail`, plus `src` + `poster` for video or `audio` for an `.m4a`).
