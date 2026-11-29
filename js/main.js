@@ -139,49 +139,47 @@
 
   function renderWork() {
     var w = data.work || {};
+    var items = w.items || [];
     var s = document.getElementById("work");
-    var list = el("ol", { class: "lots" });
-    (w.items || []).forEach(function (it, i) {
+    s.style.setProperty("--n", items.length);
+    var track = el("ol", { class: "reel-track" });
+    items.forEach(function (it, i) {
       var meta = [it.year, it.network, it.role].filter(Boolean).join(" · ");
-      var li = el("li", {
-        class: "lot",
-        "data-src": safe(it.src) || null,
-        "data-poster": safe(it.poster) || null,
-        "data-audio": safe(it.audio) || null,
-        "data-title": it.title,
-      }, [
-        el("span", { class: "lot-no", text: String(i + 1).padStart(2, "0") }),
-        el("div", { class: "lot-body" }, [
-          el("h3", { class: "lot-title", text: it.title }),
-          el("p", { class: "lot-meta", text: meta }),
-          it.detail ? el("p", { class: "lot-detail", text: it.detail }) : null,
-        ]),
-      ]);
-      /* Inline player, used on small screens (and for audio everywhere). */
+      var media;
       if (it.audio) {
-        li.append(el("audio", { class: "lot-audio", controls: true, preload: "none", src: safe(it.audio), "aria-label": it.title + " (audio)" }));
-      } else if (it.src) {
-        li.append(el("video", {
-          class: "lot-inline", controls: true, playsinline: true, preload: "none",
-          poster: safe(it.poster) || null, "data-lazy": safe(it.src), width: 1280, height: 720,
-          "aria-label": it.title,
-        }));
+        media = el("div", { class: "card-media card-radio" }, [
+          el("span", { text: "Radio" }),
+          el("strong", { text: it.network || "Radio" }),
+          el("audio", { controls: true, preload: "none", src: safe(it.audio), "aria-label": it.title + " (audio)" }),
+        ]);
+      } else {
+        media = el("div", { class: "card-media" }, [
+          el("video", {
+            class: "card-video", muted: true, playsinline: true, loop: true, preload: "none",
+            poster: safe(it.poster) || null, "data-src": safe(it.src), width: 1280, height: 720,
+            "aria-label": it.title,
+          }),
+          el("button", { class: "card-sound", type: "button", "aria-pressed": "false", "aria-label": "Toggle sound for " + it.title, text: "Sound off" }),
+        ]);
       }
-      list.append(li);
+      track.append(el("li", { class: "card" }, [
+        media,
+        el("div", { class: "card-cap" }, [
+          el("span", { class: "card-no", text: String(i + 1).padStart(2, "0") }),
+          el("h3", { class: "card-title", text: it.title }),
+          el("p", { class: "card-meta", text: meta }),
+          it.detail ? el("p", { class: "card-detail", text: it.detail }) : null,
+        ]),
+      ]));
     });
-    var preview = el("div", { class: "lot-preview", "aria-hidden": "true" }, [
-      el("video", { class: "preview-video", muted: true, playsinline: true, loop: true, preload: "none", width: 1280, height: 720 }),
-      el("div", { class: "preview-radio" }, [el("span", { text: "Radio" }), el("strong", { text: "RTL" })]),
-      el("p", { class: "preview-cap" }),
-    ]);
-    s.append(
-      el("header", { class: "section-head" }, [
+    s.append(el("div", { class: "work-pin" }, [
+      el("header", { class: "work-head" }, [
         kicker(w.kicker),
         el("h2", { id: "work-title", text: w.title }),
         w.lede ? el("p", { class: "lede", text: w.lede }) : null,
       ]),
-      el("div", { class: "work-grid" }, [list, el("div", { class: "preview-col" }, [preview])])
-    );
+      el("div", { class: "work-stage" }, [track]),
+    ]));
   }
 
   function renderProfile() {
@@ -192,7 +190,7 @@
       if (!st.value) return;
       var dd = el("dd", {}, [document.createTextNode(st.value)]);
       if (st.metric) dd.append(el("span", { class: "metric", text: st.metric }));
-      stats.append(el("div", { class: "stat" }, [el("dt", { text: st.label }), dd]));
+      stats.append(el("div", { class: "stat" + (st.value.length > 18 ? " long" : "") }, [el("dt", { text: st.label }), dd]));
     });
     var lists = el("div", { class: "lists" });
     (p.lists || []).forEach(function (l) {
@@ -294,7 +292,7 @@
       }
       var rect = section.getBoundingClientRect();
       var vh = window.innerHeight;
-      var p = clamp(-rect.top / (vh * 0.7), 0, 1);
+      var p = clamp(-rect.top / (vh * 0.55), 0, 1);
       var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; /* ease in-out */
       section.style.setProperty("--p", e.toFixed(4));
       /* Stage starts centred and wide, ends at 44% of the width against the right edge.
@@ -315,79 +313,54 @@
     dock();
   }
 
-  /* Languages: scroll through the section to move from one language to the next. */
+  /* Languages: cycle on a timer, crossfading, no scrolling needed. */
   function setupVoices() {
     var section = document.getElementById("voices");
     var lines = section.querySelectorAll(".voice");
     var marks = section.querySelectorAll(".voices-index li");
     var n = lines.length;
     if (!n) return;
-    var current = 0;
-    function set(i) {
-      if (i === current) return;
-      lines[current].classList.remove("is-active"); marks[current].classList.remove("is-active");
-      lines[i].classList.add("is-active"); marks[i].classList.add("is-active");
-      current = i;
-    }
     if (REDUCED.matches) { section.classList.add("is-static"); return; }
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var r = section.getBoundingClientRect();
-      var span = section.offsetHeight - window.innerHeight;
-      var p = clamp(-r.top / Math.max(span, 1), 0, 0.9999);
-      set(Math.floor(p * n));
+    var current = 0, timer = null;
+    function set(i) {
+      lines[current].classList.remove("is-active"); marks[current].classList.remove("is-active");
+      current = i;
+      lines[i].classList.add("is-active"); marks[i].classList.add("is-active");
     }
-    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
+    function start() { if (!timer) timer = setInterval(function () { set((current + 1) % n); }, 2400); }
+    function stop() { clearInterval(timer); timer = null; }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) start(); else stop(); });
+      }).observe(section);
+    } else { start(); }
   }
 
-  /* On screen: the credit nearest the middle of the screen drives the sticky preview. */
+  /* Television & radio: the section pins; the cards travel upward through it as you scroll. */
   function setupWork() {
-    var lots = Array.prototype.slice.call(document.querySelectorAll(".lot"));
-    var preview = document.querySelector(".lot-preview");
-    var pv = preview.querySelector(".preview-video");
-    var cap = preview.querySelector(".preview-cap");
-    pv.muted = true;
-    var active = null;
-    function show(lot) {
-      if (lot === active) return;
-      if (active) active.classList.remove("is-active");
-      active = lot;
-      lot.classList.add("is-active");
-      cap.textContent = lot.getAttribute("data-title") || "";
-      var src = lot.getAttribute("data-src");
-      if (src) {
-        preview.classList.remove("is-radio");
-        pv.poster = lot.getAttribute("data-poster") || "";
-        if (pv.getAttribute("src") !== src) { pv.setAttribute("src", src); pv.preload = "auto"; }
-        if (!REDUCED.matches && WIDE.matches) pv.play().catch(function () {});
-      } else {
-        preview.classList.add("is-radio");
-        pv.pause();
-      }
+    var section = document.getElementById("work");
+    var stage = section.querySelector(".work-stage");
+    var track = section.querySelector(".reel-track");
+    var cards = Array.prototype.slice.call(track.children);
+    var videos = cards.map(function (c) { return c.querySelector(".card-video"); });
+    var n = cards.length;
+    if (!n) return;
+
+    function attach(v) {
+      if (v && v.dataset.src) { v.src = v.dataset.src; v.preload = "metadata"; delete v.dataset.src; }
     }
-    if (!("IntersectionObserver" in window)) return;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting && WIDE.matches) show(e.target); });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    lots.forEach(function (l) { io.observe(l); l.addEventListener("mouseenter", function () { if (WIDE.matches) show(l); }); });
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (!e.isIntersecting) pv.pause(); else if (active && active.getAttribute("data-src") && !REDUCED.matches) pv.play().catch(function () {}); });
-    }).observe(preview);
-
-    /* Inline players on small screens: attach the source only when near. */
-    var lazy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var v = e.target;
-        if (v.dataset.lazy) { v.src = v.dataset.lazy; v.preload = "metadata"; delete v.dataset.lazy; }
-        lazy.unobserve(v);
+    cards.forEach(function (card, i) {
+      var v = videos[i];
+      if (v) v.muted = true;
+      var btn = card.querySelector(".card-sound");
+      if (btn && v) btn.addEventListener("click", function () {
+        v.muted = !v.muted;
+        btn.setAttribute("aria-pressed", String(!v.muted));
+        btn.textContent = v.muted ? "Sound off" : "Sound on";
+        if (!v.muted) { attach(v); v.play().catch(function () {}); }
       });
-    }, { rootMargin: "300px 0px" });
-    document.querySelectorAll(".lot-inline").forEach(function (v) { lazy.observe(v); });
-
-    /* Only one sound source at a time. */
+    });
+    /* One sound source at a time. */
     document.addEventListener("play", function (ev) {
       var t = ev.target;
       if (!t || t.muted) return;
@@ -395,6 +368,57 @@
         if (m !== t && !m.paused && !m.muted) m.pause();
       });
     }, true);
+
+    var pinned = !REDUCED.matches;
+    if (!pinned) {
+      section.classList.add("is-static");
+      cards.forEach(function (_, i) { var v = videos[i]; if (v) { v.setAttribute("controls", ""); attach(v); } });
+      return;
+    }
+
+    var active = -1, ticking = false;
+    function setActive(i) {
+      if (i === active) return;
+      active = i;
+      cards.forEach(function (c, k) {
+        c.classList.toggle("is-active", k === i);
+        var v = videos[k];
+        if (!v) return;
+        if (Math.abs(k - i) <= 1) attach(v);
+        if (k === i) v.play().catch(function () {}); else if (!v.paused) v.pause();
+      });
+    }
+    function update() {
+      ticking = false;
+      var r = section.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var span = section.offsetHeight - vh;
+      var p = clamp(-r.top / Math.max(span, 1), 0, 1);
+      var sh = stage.clientHeight;
+      var first = cards[0], last = cards[n - 1];
+      var c0 = first.offsetTop + first.offsetHeight / 2;
+      var c1 = last.offsetTop + last.offsetHeight / 2;
+      var y = sh / 2 - c0 - p * (c1 - c0);
+      track.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+      /* Nearest card to the middle is the active one (only while the section is on screen). */
+      if (r.bottom > 0 && r.top < vh) {
+        var best = 0, bd = Infinity, mid = sh / 2 - y;
+        cards.forEach(function (c, k) {
+          var d = Math.abs(c.offsetTop + c.offsetHeight / 2 - mid);
+          if (d < bd) { bd = d; best = k; }
+        });
+        setActive(best);
+      } else if (active !== -1) {
+        videos.forEach(function (v) { if (v && !v.paused) v.pause(); });
+        active = -1;
+        cards.forEach(function (c) { c.classList.remove("is-active"); });
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+    update();
   }
 
   function setupHeader() {

@@ -17,9 +17,6 @@ window.PORTFOLIO = {
   },
 
   nav: [
-    { label: "Reel", href: "#reel" },
-    { label: "On screen", href: "#work" },
-    { label: "Profile", href: "#profile" },
     { label: "Contact", href: "#contact" },
   ],
 
@@ -60,7 +57,7 @@ window.PORTFOLIO = {
     /* Short paragraphs that scroll beside the docked reel. */
     copy: [
       "Armand Vernay is an actor and linguist, native in French, English and Persian and professional in Spanish and Mandarin. Years spent living and working in six cities give him an easy international range.",
-      "He trained in filmmaking at ECIB – Escola de Cinema de Barcelona, writing and directing his own short and acting in his classmates’. Studies in phonetics and phonology at the Université de Rouen sharpen his ear for accent.",
+      "He trained in filmmaking at ECIB – Escola de Cinema de Barcelona, writing and directing his own short and acting in his classmates’. He also studies phonetics and phonology at the Université de Rouen.",
       "French audiences have seen him as a contestant on Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible and RTL’s Quitte ou double: quick, warm and at ease in front of an audience.",
     ],
   },
@@ -129,6 +126,10 @@ window.PORTFOLIO = {
       { label: "Height", value: "5′10″", metric: "178 cm" },
       { label: "Weight", value: "165 lb", metric: "75 kg" },
       { label: "Hair", value: "Curly, dark brown" },
+      { label: "Eyes", value: "Green" },
+      { label: "Playing age", value: "18–38" },
+      { label: "Based in", value: "Lisbon, Portugal" },
+      { label: "Work", value: "EU citizen · open to travel and relocation" },
       { label: "Languages", value: "French, English, Persian (native) · Spanish, Mandarin (professional) · Italian (elementary)" },
     ],
     lists: [
@@ -149,10 +150,12 @@ window.PORTFOLIO = {
       {
         title: "Skills",
         rows: [
-          ["Accents & languages", "Six languages; trained ear in phonetics. Mandarin HSK 3, used daily in luxury sales."],
+          ["Languages", "Six languages. Mandarin HSK 3, used daily in luxury sales."],
+          ["Sport", "Athletic; plays football (soccer)."],
+          ["Work eligibility", "EU citizen, eligible to work across the EU; open to international work, with management handling visas and permits as needed."],
+          ["Driving", "Full driving licence."],
           ["French", "Certificat Voltaire, expert level (963/1000)."],
           ["Luxury & fashion", "Sales at Dior; fashion-show events."],
-          ["Badminton", "Tournament referee."],
           ["On-camera content", "Creates social video content."],
         ],
       },
