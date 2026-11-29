@@ -140,8 +140,7 @@
     var w = data.work || {};
     var items = w.items || [];
     var s = document.getElementById("work");
-    s.style.setProperty("--n", items.length);
-    var track = el("ol", { class: "reel-track" });
+    var track = el("ol", { class: "card-list" });
     items.forEach(function (it, i) {
       var meta = [it.year, it.network, it.role].filter(Boolean).join(" · ");
       var media;
@@ -171,14 +170,14 @@
         ]),
       ]));
     });
-    s.append(el("div", { class: "work-pin" }, [
-      el("header", { class: "work-head" }, [
+    s.append(
+      el("header", { class: "section-head" }, [
         kicker(w.kicker),
         el("h2", { id: "work-title", text: w.title }),
         w.lede ? el("p", { class: "lede", text: w.lede }) : null,
       ]),
-      el("div", { class: "work-stage" }, [track]),
-    ]));
+      track
+    );
   }
 
   /* Arts & culture: film/exhibition appearances. Same card pattern as Television & radio, but unpinned. */
@@ -187,7 +186,7 @@
     var items = a.items || [];
     var s = document.getElementById("arts");
     if (!s || !items.length) { if (s) s.hidden = true; return; }
-    var list = el("ol", { class: "arts-list" });
+    var list = el("ol", { class: "card-list" });
     items.forEach(function (it, i) {
       var meta = [it.year, it.network, it.role].filter(Boolean).join(" · ");
       list.append(el("li", { class: "card" }, [
@@ -404,99 +403,10 @@
     } else { start(); }
   }
 
-  /* Television & radio: the section pins; the cards travel upward through it as you scroll. */
-  function setupWork() {
-    var section = document.getElementById("work");
-    var stage = section.querySelector(".work-stage");
-    var track = section.querySelector(".reel-track");
-    var cards = Array.prototype.slice.call(track.children);
-    var videos = cards.map(function (c) { return c.querySelector(".card-video"); });
-    var n = cards.length;
-    if (!n) return;
-
-    function attach(v) {
-      if (v && v.dataset.src) { v.src = v.dataset.src; v.preload = "metadata"; delete v.dataset.src; }
-    }
-    cards.forEach(function (card, i) {
-      var v = videos[i];
-      if (v) v.muted = true;
-      var btn = card.querySelector(".card-sound");
-      if (btn && v) btn.addEventListener("click", function () {
-        v.muted = !v.muted;
-        btn.setAttribute("aria-pressed", String(!v.muted));
-        btn.textContent = v.muted ? window.t("soundOff") : window.t("soundOn");
-        if (!v.muted) { attach(v); v.play().catch(function () {}); }
-      });
-    });
-    /* One sound source at a time. */
-    document.addEventListener("play", function (ev) {
-      var t = ev.target;
-      if (!t || t.muted) return;
-      document.querySelectorAll("video, audio").forEach(function (m) {
-        if (m !== t && !m.paused && !m.muted) m.pause();
-      });
-    }, true);
-
-    var pinned = !REDUCED.matches;
-    if (!pinned) {
-      section.classList.add("is-static");
-      cards.forEach(function (_, i) { var v = videos[i]; if (v) { v.setAttribute("controls", ""); attach(v); } });
-      return;
-    }
-
-    var active = -1, ticking = false;
-    function setActive(i) {
-      if (i === active) return;
-      active = i;
-      cards.forEach(function (c, k) {
-        c.classList.toggle("is-active", k === i);
-        var v = videos[k];
-        if (!v) return;
-        if (Math.abs(k - i) <= 1) attach(v);
-        if (k === i) v.play().catch(function () {}); else if (!v.paused) v.pause();
-      });
-    }
-    function update() {
-      ticking = false;
-      var r = section.getBoundingClientRect();
-      var vh = window.innerHeight;
-      var span = section.offsetHeight - vh;
-      var p = clamp(-r.top / Math.max(span, 1), 0, 1);
-      var sh = stage.clientHeight;
-      var first = cards[0], last = cards[n - 1];
-      var c0 = first.offsetTop + first.offsetHeight / 2;
-      var c1 = last.offsetTop + last.offsetHeight / 2;
-      /* The last card comes to rest low in the stage (not the middle), so the pin
-         releases with no empty half-screen beneath it. */
-      var endC = sh - 28 - last.offsetHeight / 2;
-      endC = Math.max(endC, sh / 2);
-      var y0 = sh / 2 - c0, y1 = endC - c1;
-      var y = y0 + p * (y1 - y0);
-      track.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
-      /* Nearest card to the middle is the active one (only while the section is on screen). */
-      if (r.bottom > 0 && r.top < vh) {
-        var best = 0, bd = Infinity, mid = sh / 2 - y;
-        cards.forEach(function (c, k) {
-          var d = Math.abs(c.offsetTop + c.offsetHeight / 2 - mid);
-          if (d < bd) { bd = d; best = k; }
-        });
-        setActive(best);
-      } else if (active !== -1) {
-        videos.forEach(function (v) { if (v && !v.paused) v.pause(); });
-        active = -1;
-        cards.forEach(function (c) { c.classList.remove("is-active"); });
-      }
-    }
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
-    update();
-  }
-
-  /* Arts & culture: play muted while in view, pause when out; one sound source at a time. */
-  function setupArts() {
-    var section = document.getElementById("arts");
+  /* Television & radio and Arts & culture: ordinary, unpinned card lists. Each video plays muted
+     while it is in view and pauses when it leaves; the sound button turns sound on for that card. */
+  function setupCards(id) {
+    var section = document.getElementById(id);
     if (!section || section.hidden) return;
     var cards = Array.prototype.slice.call(section.querySelectorAll(".card"));
     function attach(v) {
@@ -526,6 +436,14 @@
       }, { threshold: 0.4 }).observe(card);
     });
   }
+  /* One sound source at a time. */
+  document.addEventListener("play", function (ev) {
+    var t = ev.target;
+    if (!t || t.muted) return;
+    document.querySelectorAll("video, audio").forEach(function (m) {
+      if (m !== t && !m.paused && !m.muted) m.pause();
+    });
+  }, true);
 
   function setupHeader() {
     var header = document.querySelector(".site-header");
@@ -544,8 +462,8 @@
   renderVoices();
   renderReel();
   renderWork();
-  renderReels();
   renderArts();
+  renderReels();
   renderProfile();
   renderContact();
   renderFooter();
@@ -553,7 +471,7 @@
   setupHeader();
   setupVoices();
   setupReel();
-  setupWork();
-  setupArts();
+  setupCards("work");
+  setupCards("arts");
   if (window.restoreScroll) window.restoreScroll();
 })();

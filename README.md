@@ -26,7 +26,7 @@ The header has an `EN / FR` toggle (left of Contact on the main page and in the 
 
 ## Layout
 
-One page, in order: hero portrait → "six languages" line (scroll changes the language) → reel (plays muted when in view and docks to the right while the bio scrolls beside it; sound toggle) → On screen credits (the credit in the middle of the screen drives a sticky preview; inline players on phones) → Particulars → Contact.
+One page, in order: hero portrait → "six languages" line (scroll changes the language) → reel (plays muted when in view and docks to the right while the bio scrolls beside it; sound toggle) → Television & radio (a plain, unpinned list of cards; each clip plays muted while in view, with a sound button) → Arts & culture → Reels → Particulars → Contact.
 
 Effects are plain JavaScript (IntersectionObserver + one scroll handler). With "reduce motion" switched on, nothing autoplays or moves and the reel shows normal controls.
 
@@ -45,7 +45,7 @@ Original footage is not stored in this repo.
 
 ## Arts & culture
 
-The "Arts & culture / Appearances" section (after Reels, before Profile) is driven by `arts.items` in `js/content.js` (`{ title, year, role, detail, src, poster }` in `EN`; French `title`, `role`, `detail` at the same position in `FR`). Its first item is the *Sapiens tells us* film (sens-fiction.org/sapiens-tells-us/), cut from two black-and-white sequences on that page; the credit text there comes only from that page.
+The "Arts & culture / Appearances" section (after Television & radio, before Reels) is driven by `arts.items` in `js/content.js` (`{ title, year, role, detail, src, poster }` in `EN`; French `title`, `role`, `detail` at the same position in `FR`). Its first item is the *Sapiens tells us* film (sens-fiction.org/sapiens-tells-us/), cut from two black-and-white sequences on that page; the credit text there comes only from that page.
 
 ## Reels (vertical video viewer)
 
