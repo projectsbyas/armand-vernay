@@ -268,7 +268,7 @@ var EN = {
       {
         title: "Short film",
         rows: [
-          ["Concentración", "Writer and director, ECIB, 2023–24."],
+          ["Concentración", "Writer and director, ECIB, 2023."],
         ],
       },
       {
@@ -466,7 +466,7 @@ var FR = {
       {
         title: "Court métrage",
         rows: [
-          ["Concentración", "Scénariste et réalisateur, ECIB, 2023–24."],
+          ["Concentración", "Scénariste et réalisateur, ECIB, 2023."],
         ],
       },
       {
