@@ -19,7 +19,7 @@ var EN = {
   meta: {
     title: "Armand Vergnet — Actor",
     description:
-      "Armand Vergnet is a French-Iranian actor with a multicultural background, a natural screen presence and a strong interest in character-driven storytelling.",
+      "Armand Vergnet — French actor based in Lisbon. Showreel, credits and contact.",
     siteUrl: "https://www.armandvergnet.com/",
     reelsTitle: "Reels — Armand Vergnet",
     reelsDescription: "Short vertical videos by actor and linguist Armand Vergnet.",
@@ -80,13 +80,6 @@ var EN = {
         pos: "45% 30%",
         alt: "Armand Vergnet indoors in profile, in a grey turtleneck, looking to the left.",
       },
-      {
-        img: "images/armand-bookshop",
-        widths: [480, 858],
-        ratio: [4, 5],
-        pos: "50% 30%",
-        alt: "Armand Vergnet in a dark jacket, in front of a red and orange bookshop shelf.",
-      },
     ],
   },
 
@@ -95,7 +88,7 @@ var EN = {
     kicker: "Six languages",
     items: [
       { lang: "fr", dir: "ltr", name: "Français", level: "Native", text: "Je m’appelle Armand." },
-      { lang: "en", dir: "ltr", name: "English", level: "Professional", text: "My name is Armand." },
+      { lang: "en", dir: "ltr", name: "English", level: "Fluent", text: "My name is Armand." },
       { lang: "fa", dir: "rtl", name: "فارسی · Persian", level: "Professional", text: "اسم من آرماند است." },
       { lang: "es", dir: "ltr", name: "Español", level: "Professional", text: "Me llamo Armand." },
       { lang: "zh", dir: "ltr", name: "中文 · Mandarin", level: "Professional", text: "我叫阿尔芒。" },
@@ -110,11 +103,8 @@ var EN = {
     caption: "Highlights",
     /* Short paragraphs that scroll beside the docked reel. */
     copy: [
-      "Armand Vergnet is a French-Iranian actor with a multicultural background, a natural screen presence and a strong interest in character-driven storytelling. Having lived and worked across six cities, he brings an international perspective and cultural versatility to his performances.",
-      "He trained in filmmaking at ECIB – Escola de Cinema de Barcelona, where he performed in fellow filmmakers’ productions and wrote and directed his own short film, developing an understanding of storytelling on both sides of the camera.",
-      "A native French speaker with professional proficiency in English, Persian, Spanish and Mandarin, Armand brings a distinctive linguistic range to his acting. His studies in phonetics and phonology at the Université de Rouen further complement his work with accents, dialogue and vocal expression.",
-      "His appearances on French television and radio, including Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible and RTL’s Quitte ou double, showcase his spontaneity, quick wit and ease in front of a live audience.",
-      "With a versatile international profile, Armand is drawn to roles that explore complex identities, human relationships and cultural intersections.",
+      "French, Armand also speaks English, Persian, Spanish and Mandarin at a professional level, which feeds into his acting. His studies in phonetics and phonology inform his voice work.",
+      "He has been seen and heard on French television and radio, including Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon faible and RTL’s Quitte ou double, showing spontaneity, quick wit and real ease in front of a live audience.",
     ],
   },
 
@@ -220,7 +210,7 @@ var EN = {
         title: "Art (Yasmina Reza)",
         year: "2019",
         role: "Actor",
-        detail: "Play",
+        detail: "Theatre",
         src: "media/art-yasmina-reza-2019.mp4",
         poster: "media/art-yasmina-reza-2019.jpg",
       },
@@ -229,16 +219,18 @@ var EN = {
       {
         title: "Short films",
         rows: [
+          ["Les Dieux", "2021 · Role of Oscar · by Loan Robin"],
+          ["Digitilis", "2021 · Role of Tom · by Mario Valot"],
           ["The bag", "2019 · by Clara Mannel"],
         ],
       },
       {
         title: "Theatre",
         rows: [
-          ["Tigers be still", "2020 · Play, in English · by Kim Rosenstock"],
-          ["Wild Geese", "2020 · Play, in English · by Mary Oliver"],
-          ["Réclamation", "2018 · Play · by Jean-Michel Ribes"],
-          ["On purge bébé", "2018 · Play · by Georges Feydeau"],
+          ["Tigers be still", "2020 · Theatre, in English · by Kim Rosenstock"],
+          ["Wild Geese", "2020 · Theatre, in English · by Mary Oliver"],
+          ["Réclamation", "2018 · Theatre · by Jean-Michel Ribes"],
+          ["On purge bébé", "2018 · Theatre · by Georges Feydeau"],
         ],
       },
     ],
@@ -258,7 +250,7 @@ var EN = {
       { label: "Height", value: "177 cm", metric: "5′10″" },
       { label: "Weight", value: "67 kg", metric: "148 lb" },
       { label: "Hair", value: "Curly, dark brown" },
-      { label: "Eyes", value: "Green" },
+      { label: "Eyes", value: "Brown-green" },
       { label: "Playing age", value: "18–38" },
       { label: "Based in", value: "Lisbon, Portugal" },
       { label: "Work", value: "EU citizen · open to travel and relocation" },
@@ -276,8 +268,7 @@ var EN = {
       {
         title: "Short film",
         rows: [
-          ["Own short, ECIB", "Writer and director, 2023–24."],
-          ["Student shorts, ECIB", "Actor, 2023–24."],
+          ["Concentración", "Writer and director, ECIB, 2023–24."],
         ],
       },
       {
@@ -323,11 +314,11 @@ var EN = {
    Show titles stay in French. */
 var FR = {
   meta: {
-    title: "Armand Vergnet — Acteur",
+    title: "Armand Vergnet — Comédien",
     description:
-      "Armand Vergnet est un acteur franco-iranien au parcours multiculturel, doté d’une présence naturelle à l’écran et d’un fort intérêt pour les récits centrés sur les personnages.",
+      "Armand Vergnet — comédien français basé à Lisbonne. Bande démo, parcours et contact.",
     reelsTitle: "Reels — Armand Vergnet",
-    reelsDescription: "De courtes vidéos verticales de l’acteur et linguiste Armand Vergnet.",
+    reelsDescription: "De courtes vidéos verticales du comédien et linguiste Armand Vergnet.",
     testimonialsTitle: "Témoignages — Armand Vergnet",
     testimonialsDescription: "Ce que disent de lui ceux qui connaissent Armand Vergnet. Avec un clin d’œil.",
   },
@@ -360,13 +351,12 @@ var FR = {
   ],
 
   hero: {
-    eyebrow: "Acteur · Linguiste",
+    eyebrow: "Comédien · Linguiste",
     pronunciation: "", /* EN only: FR merges over EN, so it must be cleared here */
     line: "Paris, Milan, Shanghai, Barcelone, La Nouvelle-Orléans, Lisbonne.",
     film: [
       { alt: "Armand Vergnet, assis à une table blanche, en T-shirt noir, les bras croisés, devant une palissade de roseaux." },
       { alt: "Armand Vergnet de profil, en intérieur, en col roulé gris, le regard tourné vers la gauche." },
-      { alt: "Armand Vergnet en veste sombre, devant une étagère de librairie rouge et orange." },
     ],
   },
 
@@ -374,7 +364,7 @@ var FR = {
     kicker: "Six langues",
     items: [
       { level: "Langue maternelle" },
-      { level: "Niveau professionnel" },
+      { level: "Bilingue" },
       { name: "فارسی · Persan", level: "Niveau professionnel" },
       { level: "Niveau professionnel" },
       { level: "Niveau professionnel" },
@@ -386,11 +376,8 @@ var FR = {
     title: "Devant la caméra",
     caption: "Extraits",
     copy: [
-      "Armand Vergnet est un acteur franco-iranien au parcours multiculturel, doté d’une présence naturelle à l’écran et d’un fort intérêt pour les récits centrés sur les personnages. Ayant vécu et travaillé dans six villes, il apporte à ses interprétations une perspective internationale et une polyvalence culturelle.",
-      "Il s’est formé au cinéma à l’ECIB – Escola de Cinema de Barcelona, où il a joué dans les productions de ses camarades cinéastes et a écrit et réalisé son propre court métrage, développant une compréhension de la narration des deux côtés de la caméra.",
-      "De langue maternelle française, avec une maîtrise professionnelle de l’anglais, du persan, de l’espagnol et du mandarin, Armand apporte à son jeu une palette linguistique distinctive. Ses études de phonétique et de phonologie à l’Université de Rouen viennent en outre compléter son travail sur les accents, le dialogue et l’expression vocale.",
-      "Ses apparitions à la télévision et à la radio françaises, notamment dans Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible et Quitte ou double sur RTL, mettent en lumière sa spontanéité, sa vivacité d’esprit et son aisance devant un public en direct.",
-      "Fort d’un profil international polyvalent, Armand est attiré par les rôles qui explorent les identités complexes, les relations humaines et les intersections culturelles.",
+      "Français, Armand maîtrise également l’anglais, le persan, l’espagnol et le mandarin à un niveau professionnel, ce qui nourrit son jeu. Ses études de phonétique et de phonologie enrichissent son travail sur la voix.",
+      "On a pu le voir et l’entendre à la télévision et à la radio, notamment dans Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon faible et Quitte ou double sur RTL, où il fait preuve de spontanéité, de vivacité d’esprit et d’une vraie aisance face à un public en direct.",
     ],
   },
 
@@ -423,29 +410,31 @@ var FR = {
     kicker: "Arts et culture",
     title: "Apparitions",
     items: [
-      { title: "Les Dieux", role: "Acteur", detail: "Rôle d’Oscar · de Loan Robin" },
-      { title: "Digitilis", role: "Acteur", detail: "Rôle de Tom · de Mario Valot" },
+      { title: "Les Dieux", role: "Comédien", detail: "Rôle d’Oscar · de Loan Robin" },
+      { title: "Digitilis", role: "Comédien", detail: "Rôle de Tom · de Mario Valot" },
       {
         title: "Sapiens se la raconte",
-        role: "Acteur",
+        role: "Comédien",
         detail: "Exposition Sens-Fiction · Lille Métropole World Design Capital 2020",
       },
-      { title: "Art (Yasmina Reza)", role: "Acteur", detail: "Pièce de théâtre" },
+      { title: "Art (Yasmina Reza)", role: "Comédien", detail: "Théâtre" },
     ],
     credits: [
       {
         title: "Courts métrages",
         rows: [
+          ["Les Dieux", "2021 · Rôle d’Oscar · de Loan Robin"],
+          ["Digitilis", "2021 · Rôle de Tom · de Mario Valot"],
           ["The bag", "2019 · de Clara Mannel"],
         ],
       },
       {
         title: "Théâtre",
         rows: [
-          ["Tigers be still", "2020 · Pièce de théâtre, en anglais · de Kim Rosenstock"],
-          ["Wild Geese", "2020 · Pièce de théâtre, en anglais · de Mary Oliver"],
-          ["Réclamation", "2018 · Pièce de théâtre · de Jean-Michel Ribes"],
-          ["On purge bébé", "2018 · Pièce de théâtre · de Georges Feydeau"],
+          ["Tigers be still", "2020 · Théâtre, en anglais · de Kim Rosenstock"],
+          ["Wild Geese", "2020 · Théâtre, en anglais · de Mary Oliver"],
+          ["Réclamation", "2018 · Théâtre · de Jean-Michel Ribes"],
+          ["On purge bébé", "2018 · Théâtre · de Georges Feydeau"],
         ],
       },
     ],
@@ -459,7 +448,7 @@ var FR = {
       { label: "Taille" },
       { label: "Poids" },
       { label: "Cheveux", value: "Bouclés, châtain foncé" },
-      { label: "Yeux", value: "Verts" },
+      { label: "Yeux", value: "Marron-vert" },
       { label: "Âge de jeu", value: "18–38 ans" },
       { label: "Basé à", value: "Lisbonne, Portugal" },
       { label: "Travail", value: "Citoyen de l’UE · disponible pour voyager et déménager" },
@@ -477,8 +466,7 @@ var FR = {
       {
         title: "Court métrage",
         rows: [
-          ["Court métrage personnel, ECIB", "Scénariste et réalisateur, 2023–24."],
-          ["Courts métrages d’étudiants, ECIB", "Acteur, 2023–24."],
+          ["Concentración", "Scénariste et réalisateur, ECIB, 2023–24."],
         ],
       },
       {

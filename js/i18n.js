@@ -49,7 +49,7 @@
   document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]').forEach(function (n) { if (desc) n.setAttribute("content", desc); });
   var ld = document.getElementById("structured-data");
   if (ld) {
-    try { var j = JSON.parse(ld.textContent); j.description = desc; j.jobTitle = lang === "fr" ? "Acteur" : "Actor"; ld.textContent = JSON.stringify(j); } catch (e) {}
+    try { var j = JSON.parse(ld.textContent); j.description = desc; j.jobTitle = lang === "fr" ? "Comédien" : "Actor"; ld.textContent = JSON.stringify(j); } catch (e) {}
   }
   var skip = document.querySelector(".skip-link");
   if (skip && window.UI.skip) skip.textContent = window.UI.skip;
