@@ -19,7 +19,7 @@ var EN = {
   meta: {
     title: "Armand Vergnet — Actor",
     description:
-      "Armand Vergnet, actor and linguist. French, English and Persian, with Spanish, Mandarin and Italian. Reel, credits, particulars, contact.",
+      "Armand Vergnet is a French-Iranian actor with a multicultural background, a natural screen presence and a strong interest in character-driven storytelling.",
     siteUrl: "https://www.armandvergnet.com/",
     reelsTitle: "Reels — Armand Vergnet",
     reelsDescription: "Short vertical videos by actor and linguist Armand Vergnet.",
@@ -110,9 +110,11 @@ var EN = {
     caption: "Highlights",
     /* Short paragraphs that scroll beside the docked reel. */
     copy: [
-      "Armand Vergnet is an actor and linguist, half French and half Iranian, native in French and professional in English, Persian, Spanish and Mandarin. Years spent living and working in six cities give him an easy international range.",
-      "He trained in filmmaking at ECIB – Escola de Cinema de Barcelona, writing and directing his own short and acting in his classmates’. He also studies phonetics and phonology at the Université de Rouen.",
-      "French audiences have seen him as a contestant on Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible and RTL’s Quitte ou double: quick, warm and at ease in front of an audience.",
+      "Armand Vergnet is a French-Iranian actor with a multicultural background, a natural screen presence and a strong interest in character-driven storytelling. Having lived and worked across six cities, he brings an international perspective and cultural versatility to his performances.",
+      "He trained in filmmaking at ECIB – Escola de Cinema de Barcelona, where he performed in fellow filmmakers’ productions and wrote and directed his own short film, developing an understanding of storytelling on both sides of the camera.",
+      "A native French speaker with professional proficiency in English, Persian, Spanish and Mandarin, Armand brings a distinctive linguistic range to his acting. His studies in phonetics and phonology at the Université de Rouen further complement his work with accents, dialogue and vocal expression.",
+      "His appearances on French television and radio, including Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible and RTL’s Quitte ou double, showcase his spontaneity, quick wit and ease in front of a live audience.",
+      "With a versatile international profile, Armand is drawn to roles that explore complex identities, human relationships and cultural intersections.",
     ],
   },
 
@@ -323,7 +325,7 @@ var FR = {
   meta: {
     title: "Armand Vergnet — Acteur",
     description:
-      "Armand Vergnet, acteur et linguiste. Français, anglais et persan, avec l’espagnol, le mandarin et l’italien. Extraits, parcours, fiche artiste, contact.",
+      "Armand Vergnet est un acteur franco-iranien au parcours multicultural, doté d’une présence naturelle à l’écran et d’un fort intérêt pour les récits centrés sur les personnages.",
     reelsTitle: "Reels — Armand Vergnet",
     reelsDescription: "De courtes vidéos verticales de l’acteur et linguiste Armand Vergnet.",
     testimonialsTitle: "Témoignages — Armand Vergnet",
@@ -384,9 +386,11 @@ var FR = {
     title: "Devant la caméra",
     caption: "Extraits",
     copy: [
-      "Armand Vergnet est acteur et linguiste, mi-français, mi-iranien : le français est sa langue maternelle, l’anglais, le persan, l’espagnol et le mandarin ses langues de travail. Des années passées à vivre et à travailler dans six villes lui donnent une aisance internationale naturelle.",
-      "Il s’est formé au cinéma à l’ECIB – Escola de Cinema de Barcelona, où il a écrit et réalisé son propre court métrage et joué dans ceux de ses camarades. Il étudie aussi la phonétique et la phonologie à l’Université de Rouen.",
-      "Le public français l’a vu candidat dans Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible et Quitte ou double sur RTL : vif, chaleureux et à l’aise devant un public.",
+      "Armand Vergnet est un acteur franco-iranien au parcours multicultural, doté d’une présence naturelle à l’écran et d’un fort intérêt pour les récits centrés sur les personnages. Ayant vécu et travaillé dans six villes, il apporte à ses interprétations une perspective internationale et une polyvalence culturelle.",
+      "Il s’est formé au cinéma à l’ECIB – Escola de Cinema de Barcelona, où il a joué dans les productions de ses camarades cinéastes et a écrit et réalisé son propre court métrage, développant une compréhension de la narration des deux côtés de la caméra.",
+      "De langue maternelle française, avec une maîtrise professionnelle de l’anglais, du persan, de l’espagnol et du mandarin, Armand apporte à son jeu une palette linguistique distinctive. Ses études de phonétique et de phonologie à l’Université de Rouen viennent en outre compléter son travail sur les accents, le dialogue et l’expression vocale.",
+      "Ses apparitions à la télévision et à la radio françaises, notamment dans Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible et Quitte ou double sur RTL, mettent en lumière sa spontanéité, sa vivacité d’esprit et son aisance devant un public en direct.",
+      "Fort d’un profil international polyvalent, Armand est attiré par les rôles qui explorent les identités complexes, les relations humaines et les intersections culturelles.",
     ],
   },
 
