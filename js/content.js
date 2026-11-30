@@ -91,7 +91,7 @@ var EN = {
       { lang: "en", dir: "ltr", name: "English", level: "Fluent", text: "My name is Armand." },
       { lang: "fa", dir: "rtl", name: "فارسی · Persian", level: "Professional", text: "اسم من آرماند است." },
       { lang: "es", dir: "ltr", name: "Español", level: "Professional", text: "Me llamo Armand." },
-      { lang: "zh", dir: "ltr", name: "中文 · Mandarin", level: "Professional", text: "我叫阿尔芒。" },
+      { lang: "zh", dir: "ltr", name: "中文 · Mandarin", level: "Professional", text: "我叫艾尔玛。" },
       { lang: "it", dir: "ltr", name: "Italiano", level: "Elementary", text: "Mi chiamo Armand." },
     ],
   },
@@ -457,7 +457,7 @@ var FR = {
       {
         title: "Formation",
         rows: [
-          ["ECIB – Escola de Cinema de Barcelona", "Formation en cinéma, 2023–24 : production, scénario, réalisation, image et son, enseignée en espagnol."],
+          ["ECIB – Escola de Cinema de Barcelona", "Formation en cinéma, 2023–24 : production, scénario, réalisation, image et son, cours dispensés en espagnol."],
           ["Université de Rouen", "Licence de sciences du langage : phonétique et phonologie, 2025–26."],
           ["Ecole de théâtre de Paris", "Paris, France, 2018–2020"],
           ["Cours Jennifer Mercein", "La Nouvelle-Orléans, USA, 2019"],
