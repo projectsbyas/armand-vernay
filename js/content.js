@@ -325,7 +325,7 @@ var FR = {
   meta: {
     title: "Armand Vergnet — Acteur",
     description:
-      "Armand Vergnet est un acteur franco-iranien au parcours multicultural, doté d’une présence naturelle à l’écran et d’un fort intérêt pour les récits centrés sur les personnages.",
+      "Armand Vergnet est un acteur franco-iranien au parcours multiculturel, doté d’une présence naturelle à l’écran et d’un fort intérêt pour les récits centrés sur les personnages.",
     reelsTitle: "Reels — Armand Vergnet",
     reelsDescription: "De courtes vidéos verticales de l’acteur et linguiste Armand Vergnet.",
     testimonialsTitle: "Témoignages — Armand Vergnet",
@@ -386,7 +386,7 @@ var FR = {
     title: "Devant la caméra",
     caption: "Extraits",
     copy: [
-      "Armand Vergnet est un acteur franco-iranien au parcours multicultural, doté d’une présence naturelle à l’écran et d’un fort intérêt pour les récits centrés sur les personnages. Ayant vécu et travaillé dans six villes, il apporte à ses interprétations une perspective internationale et une polyvalence culturelle.",
+      "Armand Vergnet est un acteur franco-iranien au parcours multiculturel, doté d’une présence naturelle à l’écran et d’un fort intérêt pour les récits centrés sur les personnages. Ayant vécu et travaillé dans six villes, il apporte à ses interprétations une perspective internationale et une polyvalence culturelle.",
       "Il s’est formé au cinéma à l’ECIB – Escola de Cinema de Barcelona, où il a joué dans les productions de ses camarades cinéastes et a écrit et réalisé son propre court métrage, développant une compréhension de la narration des deux côtés de la caméra.",
       "De langue maternelle française, avec une maîtrise professionnelle de l’anglais, du persan, de l’espagnol et du mandarin, Armand apporte à son jeu une palette linguistique distinctive. Ses études de phonétique et de phonologie à l’Université de Rouen viennent en outre compléter son travail sur les accents, le dialogue et l’expression vocale.",
       "Ses apparitions à la télévision et à la radio françaises, notamment dans Tout le monde veut prendre sa place, Les 12 coups de midi, Le Maillon Faible et Quitte ou double sur RTL, mettent en lumière sa spontanéité, sa vivacité d’esprit et son aisance devant un public en direct.",
