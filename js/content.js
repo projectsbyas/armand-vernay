@@ -408,7 +408,7 @@ var FR = {
 
   arts: {
     kicker: "Arts et culture",
-    title: "Apparitions",
+    title: "Filmographie",
     items: [
       { title: "Les Dieux", role: "Comédien", detail: "Rôle d’Oscar · de Loan Robin" },
       { title: "Digitilis", role: "Comédien", detail: "Rôle de Tom · de Mario Valot" },
