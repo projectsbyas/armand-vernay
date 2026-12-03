@@ -320,10 +320,15 @@ p { margin: 0; }
 .card-meta { margin-top: 0.35rem; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2); }
 .card-detail { margin-top: 0.15rem; font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--muted); }
 @media (min-width: 960px) {
-  /* Television & radio and Arts & culture: heading and lede above, one column of cards under it,
-     left-aligned. Width = the Reels row (4 x 15rem + 3 x 1.4rem), so the right edges line up at any desktop width. */
-  .work .card-list, .arts .card-list { max-width: calc(4 * 15rem + 3 * 1.4rem); gap: 2.2rem; }
-  .arts .credits { max-width: calc(4 * 15rem + 3 * 1.4rem); grid-template-columns: 1fr 3fr; }
+  /* Television & radio and Arts & culture: heading, cards and credits are one column,
+     centered. Width stays the original four-reel measure, so the videos do not change size. */
+  .work, .arts {
+    display: grid;
+    grid-template-columns: minmax(0, calc(4 * 15rem + 3 * 1.4rem));
+    justify-content: center;
+  }
+  .work .card-list, .arts .card-list { gap: 2.2rem; }
+  .arts .credits { grid-template-columns: 1fr 3fr; }
   .arts .credits .list-block:last-child .list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
 }
 
@@ -400,7 +405,15 @@ p { margin: 0; }
 .reel-text { font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1.25; color: var(--ink-2); }
 .reels-open { display: inline-block; margin-top: 2rem; font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid currentColor; }
 @media (min-width: 960px) {
-  .reels-row { display: grid; grid-template-columns: repeat(4, minmax(0, 15rem)); overflow: visible; margin: 2.5rem 0 0; padding: 0; gap: 1.4rem; }
+  /* Three reels: the heading, the row and the link form one centered group, as wide as the row.
+     The link stays shrink-wrapped so its underline does not stretch across the group. */
+  .reels {
+    display: grid;
+    grid-template-columns: minmax(0, calc(3 * 15rem + 2 * 1.4rem));
+    justify-content: center;
+  }
+  .reels-open { justify-self: start; }
+  .reels-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin: 2.5rem 0 0; padding: 0; gap: 1.4rem; }
   .reels-row li { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .reel-thumb img { transition: none; } }
