@@ -168,7 +168,6 @@ var EN = {
     items: [
       { src: "media/reels/reel-1.mp4", poster: "media/reels/reel-1.jpg", caption: "Year to year transformation" },
       { src: "media/reels/reel-2.mp4", poster: "media/reels/reel-2.jpg", caption: "Magnolias For Ever, en chinois" },
-      { src: "media/reels/reel-3.mp4", poster: "media/reels/reel-3.jpg", caption: "Mandarin on the street" },
       { src: "media/reels/reel-4.mp4", poster: "media/reels/reel-4.jpg", caption: "Lisbonne ASMR · 11 novembre" },
     ],
   },
@@ -401,7 +400,6 @@ var FR = {
     items: [
       { caption: "Transformation au fil des ans" },
       { caption: "Magnolias For Ever, en chinois" },
-      { caption: "Du mandarin dans la rue" },
       { caption: "Lisbonne ASMR · 11 novembre" },
     ],
   },
