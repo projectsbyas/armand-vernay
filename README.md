@@ -14,17 +14,13 @@ The site is plain HTML, CSS, and JavaScript. There is no build step and no conta
 
 Open [`js/content.js`](js/content.js). That file holds the name (and its pronunciation, shown on the English site only), the six-language line, biography, particulars, credits, and contact details.
 
-Write stressed syllables in CAPITALS. `hero.pronunciation` is `ar-MAHND ver-NAY` in EN; the FR block sets it to `""` on purpose (FR merges over EN), so the French site shows no pronunciation line.
+Write stressed syllables in CAPITALS. `hero.pronunciation` is `ar-MAHND ver-NAY` in EN; the FR block sets it to `""` on purpose (FR merges over EN), so the French site shows no pronunciation line. The small contact notice under the email is `contact.notice`.
 
 Save, commit, and push to `main`. Refresh to preview.
 
 ## English and French
 
 The header has an `EN / FR` toggle (left of Contact on the main page and in the Reels viewer). English is the default; the choice is remembered in the browser, and `?lang=fr` / `?lang=en` in the URL forces one. `js/content.js` holds two blocks: `EN` (all content, plus file paths, numbers and the email) and `FR` (French text only, laid over EN by key and by position in lists). `js/i18n.js` does the merge and also sets `<html lang>`, the page title and the description. When you add or change an item in `EN`, add its French text at the same position in `FR`. The scrolling "My name is Armand" lines stay as they are in both languages. Note: the static link-preview tags in `index.html` stay English (crawlers do not run scripts).
-
-## Testimonials page
-
-`testimonials.html` is a separate page, linked only from the header (EN / FR · Testimonials · Contact); the landing page does not scroll into it. The page pins and each scroll step swaps in the next quote (static list with reduced motion). Quotes live in `testimonials.items` in `js/content.js` (`text` and `who`, in `EN` and `FR`). The small contact notice under the email is `contact.notice`.
 
 ## Layout
 

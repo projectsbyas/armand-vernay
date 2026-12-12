@@ -40,8 +40,8 @@
   document.documentElement.lang = lang;
   var page = (document.body && document.body.getAttribute("data-page")) || "home";
   var m = data.meta || {};
-  var title = page === "reels" ? m.reelsTitle : page === "testimonials" ? m.testimonialsTitle : m.title;
-  var desc = page === "reels" ? m.reelsDescription : page === "testimonials" ? m.testimonialsDescription : m.description;
+  var title = page === "reels" ? m.reelsTitle : m.title;
+  var desc = page === "reels" ? m.reelsDescription : m.description;
   if (title) document.title = title;
   var d = document.querySelector('meta[name="description"]');
   if (d && desc) d.setAttribute("content", desc);
@@ -77,7 +77,7 @@
     wrap.append(btn("en"), sep, btn("fr"));
     return wrap;
   };
-  /* Header links in order: EN / FR, Testimonials, Contact. "#" links go to the landing page
+  /* Header links in order: EN / FR, Contact. "#" links go to the landing page
      when we are on another page. `cls` styles each link on the dark viewer bar. */
   window.navLinks = function (onHome) {
     return (data.nav || []).map(function (item) {
