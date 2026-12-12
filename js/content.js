@@ -23,8 +23,6 @@ var EN = {
     siteUrl: "https://www.armandvergnet.com/",
     reelsTitle: "Reels — Armand Vergnet",
     reelsDescription: "Short vertical videos by actor and linguist Armand Vergnet.",
-    testimonialsTitle: "Testimonials — Armand Vergnet",
-    testimonialsDescription: "What the people who know Armand Vergnet say about him. Tongue in cheek.",
   },
 
   /* Small interface strings. */
@@ -47,12 +45,10 @@ var EN = {
     keys: "↑ ↓ browse · M sound · Esc back",
     noReels: "No reels yet.",
     langLabel: "Language",
-    backToSite: "Back to the site",
   },
 
   /* Header links, after the EN / FR toggle. "#" links point into the landing page. */
   nav: [
-    { label: "Testimonials", href: "testimonials.html" },
     { label: "Contact", href: "#contact" },
   ],
 
@@ -283,19 +279,6 @@ var EN = {
     ],
   },
 
-  /* Separate page (testimonials.html), not part of the landing page. Tongue in cheek. */
-  testimonials: {
-    kicker: "Testimonials",
-    title: "Testimonials",
-    items: [
-      { text: "“One of a kind talent.”", who: "Fourth-grade best friend" },
-      { text: "“This generation’s Brad Pitt.”", who: "His mother" },
-      { text: "“Not made for school.”", who: "Eleventh-grade teacher" },
-      { text: "“Alone or in front of a thousand people, he’s completely unbothered.”", who: "College friend" },
-      { text: "“He’s amazing. I miss him.”", who: "Ex-girlfriend" },
-    ],
-  },
-
   contact: {
     kicker: "Contact",
     title: "Representation",
@@ -318,8 +301,6 @@ var FR = {
       "Armand Vergnet — comédien français basé à Lisbonne. Bande démo, parcours et contact.",
     reelsTitle: "Reels — Armand Vergnet",
     reelsDescription: "De courtes vidéos verticales du comédien et linguiste Armand Vergnet.",
-    testimonialsTitle: "Témoignages — Armand Vergnet",
-    testimonialsDescription: "Ce que disent de lui ceux qui connaissent Armand Vergnet. Avec un clin d’œil.",
   },
 
   ui: {
@@ -341,11 +322,9 @@ var FR = {
     keys: "↑ ↓ parcourir · M son · Échap retour",
     noReels: "Aucun reel pour l’instant.",
     langLabel: "Langue",
-    backToSite: "Retour au site",
   },
 
   nav: [
-    { label: "Témoignages" },
     { label: "Contact" },
   ],
 
@@ -477,18 +456,6 @@ var FR = {
           ["Contenu face caméra", "Crée des vidéos pour les réseaux sociaux."],
         ],
       },
-    ],
-  },
-
-  testimonials: {
-    kicker: "Témoignages",
-    title: "Témoignages",
-    items: [
-      { text: "«\u00a0Un talent unique.\u00a0»", who: "Meilleur ami de CM1" },
-      { text: "«\u00a0Le Brad Pitt de sa génération.\u00a0»", who: "Sa mère" },
-      { text: "«\u00a0Pas fait pour l’école.\u00a0»", who: "Professeur de première" },
-      { text: "«\u00a0Seul ou devant mille personnes, rien ne le trouble.\u00a0»", who: "Ami de fac" },
-      { text: "«\u00a0Il est génial. Il me manque.\u00a0»", who: "Ex-petite amie" },
     ],
   },
 
